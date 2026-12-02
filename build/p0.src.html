@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리</title>
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="조수 하루와 인턴 시아·모아가 지구의 무인도 세 곳에서 조난 신호를 보냅니다. 구조대가 위치·거리·최단 항로·곡률·펼친 지도·지구 위 평균·쌍곡 연락망을 차례로 풀며, 굽은 공간의 기하가 인공지능에 주는 이점을 체험합니다.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리">
+<meta property="og:description" content="지도 위 직선은 왜 최단 길이 아닐까? 무인도 세 곳의 구조 작전으로 배우는 굽은 공간의 기하와 AI. 글 · 안상선">
+<meta property="og:url" content="https://adminmrobo.github.io/curved_space_lab/">
+<meta property="og:image" content="https://adminmrobo.github.io/curved_space_lab/img/og_cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<!--@@CSS@@-->
+<style>
+:root{--i1:#c42a6e;--i2:#5a5a6e;--i3:#93651a;--gc:#13649a;--rl:#c93030}
+.sub{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+.tag{display:inline-block;font-size:12.5px;color:var(--terrain);border:1px solid #c3d8ea;background:#f2f8fd;border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
+.assume{border:1px dashed var(--terrain);background:#f4f9fd;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.5px}
+.assume b{color:var(--terrain)}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.sig>div{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--cc);border-radius:10px;padding:10px 12px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
+.sig img{width:52px;height:52px;flex:none;border-radius:10px;background:#fff;border:2px solid var(--cc)}
+.sig b{color:var(--cc)}
+.sig small{display:block;color:var(--muted);font-size:12.5px}
+@media(max-width:760px){.sig{grid-template-columns:1fr}}
+.map7{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.map7>div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:14px}
+.map7 b{display:block;color:var(--terrain)}
+.map7 .to{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+@media(max-width:860px){.map7{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.map7{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.cv{display:block;width:100%;height:300px;border:1px solid var(--rule);border-radius:8px;background:#fff;touch-action:none}
+.cv.tall{height:360px}.cv.short{height:240px}
+.cvcap{font-size:13px;color:var(--muted);margin:4px 0 0}
+.hist{background:#fbf8f2;border:1px solid #ead9b8;border-left:4px solid var(--amber);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px}
+.hist>b{color:var(--amber)}
+.hist ul{margin:6px 0 0;padding-left:1.2em}
+.side-note{background:#f7f4fd;border:1px solid #dcd0f3;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px}
+.side-note>b{color:var(--c-doc)}
+.fix{font-size:13.5px;color:var(--muted);border-left:3px solid var(--rule);padding:4px 10px;margin:8px 0}
+.loop5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0;font-size:13.5px}
+.loop5>div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.loop5 b{display:block;color:var(--terrain)}
+@media(max-width:860px){.loop5{grid-template-columns:1fr 1fr}}
+.wrapup{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--terrain);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:15px}
+.wrapup b:first-child{color:var(--terrain)}
+.steptbl td,.steptbl th{font-variant-numeric:tabular-nums}
+.ai2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ai2>div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;font-size:14.5px}
+.ai2 b{display:block;margin-bottom:4px}
+.ai2 .ok b{color:var(--gfp)}.ai2 .ck b{color:var(--eye)}
+@media(max-width:760px){.ai2{grid-template-columns:1fr}}
+.code-fold{margin:10px 0;font-size:14px}
+.code-fold summary{cursor:pointer;color:var(--muted)}
+.code-fold code{display:block;background:var(--panel2);border-radius:6px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;word-break:break-all;font-size:13px}
+.cover .frame svg.px{position:absolute;inset:0;width:100%;height:100%}
+.cover .cast9{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:center;gap:1%;align-items:flex-end;flex-wrap:nowrap}
+.cover .cast9 img{width:9%;max-width:92px;filter:drop-shadow(0 4px 8px rgba(22,33,43,.18))}
+.cover .cast9 .isl{width:7.5%;opacity:.95}
+.cover .cast9 i{width:2%}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+</head>
+<body>
+<nav class="top" aria-label="섹션 바로가기"><div class="row">
+  <a class="logo" href="#top">굽은 지구 <i>구조 작전</i></a>
+  <div class="links">
+    <a href="#prologue">프롤로그</a><a href="#map">큰 그림</a><a href="#s1">① 항로</a><a href="#s2">② 위치·거리</a><a href="#s3">③ 삼각형</a><a href="#s4">④ 곡률</a><a href="#s5">⑤ 펼친 지도</a><a href="#s6">⑥ 중계 지점</a><a href="#s7">⑦ 연락망</a><a href="#duel">대결</a><a href="practice/">실전 연습장</a><a href="#sum">정리</a><a href="#kg">색인</a><a href="#export">꾸러미</a>
+  </div>
+</div></nav>
+
+<!-- lab-cover : 대체 표지 (그림이 오면 img/cover_01.webp로 바꿈. 지시문 COVER_PROMPTS_curved_space_lab.md) -->
+<div class="cover" id="cover" data-img="cover_01"><div class="frame" role="img" aria-label="밤의 구조 본부 큰 화면에 픽셀 지구본이 떠 있고, 세 섬에서 올라온 신호 빛줄기가 대원 항로를 따라 본부로 이어진다. 아래에 박사·주판봇·초파리 연구원·X1·X2·X3가 서 있고, 양쪽 끝에 무전기를 든 하루·시아·모아가 작게 보인다">
+  <svg class="px" id="cover-svg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
+  <div class="cast9" aria-hidden="true">
+    <img class="isl" data-mood="asst_e24" alt=""><img class="isl" data-mood="sia_e04" alt=""><i></i>
+    <img data-mood="fly_e07" alt=""><img data-mood="x1_e13" alt=""><img data-mood="doc_e07" alt=""><img data-mood="x2_e13" alt=""><img data-mood="robo_e07" alt=""><img data-mood="x3_e13" alt=""><i></i>
+    <img class="isl" data-mood="moa_e04" alt="">
+  </div>
+  <span class="cover-chip">굽은 공간 연구실 · 굽은 지구 구조 작전</span>
+</div></div>
+<!-- /lab-cover -->
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">굽은 공간 연구실 · 비유클리드 기하와 인공지능 · 공간 시리즈와 함께 보기</div>
+  <h1>굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호</h1>
+  <p class="question">지도 위에 자를 대고 그은 직선은, 왜 가장 짧은 길이 아닐까?</p>
+  <p class="lead">새벽 3시, 연구실 무전기에 조난 신호 세 개가 동시에 들어왔습니다. 섬 체험 워크숍에 나간 조수 하루, 인턴 시아, 인턴 모아가 지구의 서로 다른 무인도에서 배를 잃었습니다. 다친 사람은 없고 식량도 넉넉하지만, 섬은 서로 수천 km씩 떨어져 있습니다. 박사·주판봇·초파리 연구원과 미공개 X1·X2·X3가 구조대를 꾸립니다. ① 어느 길이 가장 짧은가 ② 어디에 있나 ③ 세 섬이 둘러싼 바다는 얼마나 넓은가 ④ 땅이 얼마나 굽었나 ⑤ 본부에서 길을 어떻게 알려 주나 ⑥ 중계 비행선을 어디에 띄우나 ⑦ 연락망을 어떻게 그리나 — 일곱 질문을 풀다 보면, 굽은 공간의 수학이 인공지능에서 왜 쓰이는지도 함께 보입니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0</p>
+  <div class="start"><b>처음이라면</b> 단계 ① → ⑦ 순서로 보세요. 식이 나오는 곳마다 섬에 있는 조수 하루가 무전으로 대신 묻고, 작은 숫자로 한 번 계산해 봅니다. 지구본은 손가락이나 마우스로 끌어서 돌릴 수 있습니다. 다 읽은 뒤에는 <a href="practice/">실전 연습장(구조 지휘실)</a>에서 직접 작전을 짜 봅니다.</div>
+  <div class="kpis" aria-label="숫자 요약">
+    <div class="kpi m"><b>3곳</b><span>조난 신호 (부베섬 · 클리퍼턴섬 · 허드섬)<sup>①</sup></span></div>
+    <div class="kpi a"><b>+24%</b><span>서울→뉴욕, 해도 직선이 최단 길(대원)보다 긴 정도<sup>②</sup></span></div>
+    <div class="kpi g"><b>239.9°</b><span>세 섬이 만든 삼각형의 세 각을 더한 값<sup>②</sup></span></div>
+    <div class="kpi r"><b>+32%</b><span>중계 비행선: 위도·경도 평균이 지구 위 평균보다 더 드는 비용<sup>②</sup></span></div>
+  </div>
+  <p class="muted" style="font-size:13px">① 실제 무인도이지만 조난 이야기는 가상입니다. ② 지구를 반지름 6,371 km 공으로 놓고 이 페이지가 직접 계산한 값입니다(단계별 검산).</p>
+</div></header>
+
+<section class="sec" id="plain" aria-labelledby="h-plain"><div class="wrap"><h2 id="h-plain">처음 오신 분께 — 이 페이지를 3줄로</h2>
+  <ol class="plain3">
+    <li><b>무엇을</b> 지구처럼 굽은 곳에서 위치·거리·최단 길·평균을 어떻게 재는지, 무인도 세 곳의 구조 작전으로 직접 돌려 봅니다.</li>
+    <li><b>왜 중요한가</b> 평평한 종이 위의 계산을 굽은 곳에 그대로 쓰면 길은 수천 km 돌아가고, 평균은 땅속에 생깁니다. 인공지능이 다루는 데이터도 굽은 공간에 사는 경우가 많습니다.</li>
+    <li><b>업무에서는</b> "좌표를 평균 내면 되죠?", "지도에서 직선이면 최단이죠?"라는 말에 "이 데이터가 사는 공간이 평평한가요?"라고 물을 수 있게 됩니다.</li>
+  </ol>
+  <p class="plain-note">코드와 수식을 몰라도 됩니다. 수식이 나오는 단계마다 조수 하루가 무전으로 대신 묻고, 학교 수학과 숫자 하나로 풀어 줍니다. 버튼과 슬라이더만 움직이면 됩니다.</p>
+  <details class="abbr"><summary>영어 약어·기호 풀이 (9개)</summary><div class="abbr-list">
+    <div><b>R</b> <span>지구 반지름</span> — 이 페이지에서는 6,371 km.</div>
+    <div><b>θ (세타)</b> <span>중심각</span> — 지구 중심에서 두 지점을 바라본 각. 거리 = R × θ(라디안).</div>
+    <div><b>K</b> <span>곡률 (가우스 곡률)</span> — 얼마나, 어느 쪽으로 굽었나. 공은 K &gt; 0, 평면은 0, 말안장은 K &lt; 0.</div>
+    <div><b>T<sub>p</sub>M (티 피 엠)</b> <span>접평면 · 접공간</span> — 굽은 곳 M의 한 점 p에 살짝 댄 평평한 판.</div>
+    <div><b>Log<sub>p</sub> (로그 사상)</b> <span>방향·거리 화살표로 바꾸기</span> — 점 q를 "p에서 어느 쪽으로 얼마나"인 화살표로.</div>
+    <div><b>Exp<sub>p</sub> (지수 사상)</b> <span>화살표대로 가기</span> — 화살표 방향으로, 화살표 길이만큼 최단 길을 따라 간 점.</div>
+    <div><b>η (에타)</b> <span>보폭 · 학습률</span> — 한 걸음에 화살표를 얼마나 따라갈지 정하는 수.</div>
+    <div><b>SPD</b> <span>Symmetric Positive Definite, 대칭 양의 정부호 행렬</span> — 공분산 행렬처럼 "모든 방향의 퍼짐이 양수"인 행렬. 이것들도 굽은 공간을 이룬다.</div>
+    <div><b>GNN</b> <span>Graph Neural Network, 그래프 신경망</span> — 점과 연결선으로 된 데이터를 다루는 신경망.</div>
+  </div></details>
+</div></section>
+
+<main>
+<section class="sec" id="cast" aria-labelledby="h-cast" style="padding:18px 0 0;border:0"><div class="wrap"><h3 id="h-cast">등장인물</h3>
+  <div class="cast" id="castgrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></div></section>
+
+<!-- 프롤로그 -->
+<section class="sec" id="prologue" aria-labelledby="h-pro"><div class="wrap">
+  <h2 id="h-pro">프롤로그 — 새벽 3시, 신호 세 개</h2>
+  <div data-dlg="pro"></div>
+  <div class="sig" aria-label="도착한 조난 신호 세 개">
+    <div style="--cc:var(--i1)"><img data-mood="asst_e24" alt=""><div><b>조수 하루 · 부베섬</b> 남대서양, 남위 54.42° 동경 3.37°<small>지구에서 가장 외딴 섬. 위성 위치 장치가 꺼져 별로 위치를 잰다</small></div></div>
+    <div style="--cc:var(--i2)"><img data-mood="sia_e04" alt=""><div><b>인턴 시아 · 클리퍼턴섬</b> 동태평양, 북위 10.30° 서경 109.22°<small>멕시코 남서쪽의 둥근 산호섬</small></div></div>
+    <div style="--cc:var(--i3)"><img data-mood="moa_e04" alt=""><div><b>인턴 모아 · 허드섬</b> 남인도양, 남위 53.10° 동경 73.51°<small>빙하와 화산이 있는 오스트레일리아령 섬</small></div></div>
+  </div>
+  <p class="muted" style="font-size:13.5px">세 섬은 모두 사람이 살지 않는 실제 섬입니다(좌표는 소수 둘째 자리까지 반올림). 조난 이야기는 가상이며, 세 사람은 안전한 곳에서 구조를 기다립니다.</p>
+</div></section>
+
+<!-- 큰 그림 -->
+<section class="sec" id="map" aria-labelledby="h-map"><div class="wrap">
+  <h2 id="h-map">큰 그림 — 평면 지도에서 굽은 지구로, 그리고 AI로</h2>
+  <div data-dlg="map"></div>
+  <div class="map7">
+    <div><b>① 항로</b>지구 위 최단 길은 대원(大圓)<span class="to">→ 거리를 어떻게 재나</span></div>
+    <div><b>② 위치·거리</b>별로 위치, 구면 코사인 법칙으로 거리<span class="to">→ 세 점이면 삼각형</span></div>
+    <div><b>③ 삼각형</b>각의 합이 180°를 넘는다<span class="to">→ 넘친 만큼이 굽음</span></div>
+    <div><b>④ 곡률</b>굽음은 표면 안에서 잴 수 있다<span class="to">→ 굽은 곳을 평평하게 다루려면</span></div>
+    <div><b>⑤ 펼친 지도</b>한 점에 댄 평평한 판과 화살표<span class="to">→ 화살표로 걸으면</span></div>
+    <div><b>⑥ 중계 지점</b>지구 위 경사하강으로 평균 찾기<span class="to">→ 공 말고 다른 굽은 공간은</span></div>
+    <div><b>⑦ 연락망</b>나무처럼 퍼지는 데이터는 쌍곡 공간에<span class="to">→ AI의 계층 표현</span></div>
+    <div><b>대결·연습장</b>좌표 평균 vs 지구 위 평균<span class="to">→ 직접 작전 짜기</span></div>
+  </div>
+  <div class="review30"><b>30초 복습 — 평면의 거리 (피타고라스)</b> 평평한 종이 위에서 오른쪽으로 3, 위로 4 떨어진 두 점의 거리는 √(3² + 4²) = √25 = 5입니다. 이 계산은 "종이가 평평하다"는 약속 위에서만 맞습니다. 이 페이지는 그 약속이 깨지는 곳 — 둥근 지구 — 에서 시작합니다.</div>
+</div></section>
+
+<!-- 단계 1 -->
+<section class="sec" id="s1" aria-labelledby="h-s1"><div class="wrap">
+  <h2 id="h-s1"><span class="hex">1</span>단계 ① — 해도 위 직선은 가장 짧은 길이 아니다 <span class="sub">X1 · 항로 담당</span></h2>
+  <span class="tag">방법: 대원 항로</span><span class="tag">일상: 비행기 항로가 지도에서 휘어 보이는 이유</span>
+  <div data-dlg="s1a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 구조선이 연료와 시간을 가장 적게 쓰는 길로 섬까지 가야 한다.</li>
+      <li>앞 방법의 한계: 평면에서는 "두 점을 잇는 직선이 최단"이다(유클리드). 그런데 배에서 쓰는 해도(메르카토르 도법)는 방위를 지키려고 위도가 높을수록 땅을 늘려 그린다. 해도 위 직선(항정선)은 방위가 일정한 길일 뿐 가장 짧은 길이 아니다.</li>
+      <li><b>이 방법의 해법: 지구 중심을 지나는 평면으로 지구를 자른 가장 큰 원(대원) 위의 호가 공 위의 최단 길이다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 귤 위의 두 점에 고무줄을 걸고 팽팽히 당기면 고무줄이 저절로 놓이는 길. 그 길이 대원입니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>적도도 원이고 위도 30도 선도 원인데, 왜 적도만 "대원"이에요? 둘 다 큰 원 아닌가요?</p></div>
+      <p><b>학교 수학으로 보면</b> 중학교 <b>부채꼴의 호 길이</b>입니다. 반지름 r, 중심각 θ(라디안)이면 호 길이 = r × θ. 지구에서 반지름은 6,371 km로 같으니, <b>중심각만 알면 거리</b>가 나옵니다. 공 위에서 가장 "곧은" 길, 곧 옆으로 꺾이지 않고 똑바로 나아가는 길(측지선)이 대원이라서 가장 짧습니다. 위도 30도 선은 지구 중심을 지나지 않는 작은 원이라, 그 위를 걸으면 늘 한쪽으로 꺾어야 합니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>R = 6,371 km</td><td>지구 반지름(공으로 단순화)</td></tr>
+        <tr><td>θ</td><td>"세타". 지구 중심에서 두 지점을 바라본 각(중심각)</td></tr>
+        <tr><td>거리 = R × θ</td><td>대원을 따라 잰 두 지점의 거리. θ는 라디안(180° = 3.1416)</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 서울과 클리퍼턴섬의 중심각은 108.95°, 라디안으로 108.95 × 3.1416 ÷ 180 = 1.9016. 거리 = 6,371 × 1.9016 = <b>12,115 km</b>. 아래 패널에서 "시아 · 클리퍼턴섬"을 누르면 같은 숫자가 나옵니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>중심각만 알면 길이는 곱하기 한 번이네요. 그 중심각은 어떻게 구해요? → 단계 ②에서요!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>서울에서 뉴욕 가는 비행기가 지도에서 북쪽으로 크게 휘어 알래스카 쪽으로 가는 것은 돌아가는 게 아니라 지름길이기 때문입니다. 대원은 북위 77° 근처까지 올라갑니다. 실제 항로는 바람·공역 때문에 대원과 조금 다릅니다.</div>
+    <div><div class="tr">인공지능에서는</div>단어·문장·이미지를 숫자 묶음(임베딩)으로 바꾼 뒤 길이를 1로 맞추면, 모든 점이 아주 많은 축을 가진 공 위에 놓입니다. 두 뜻이 비슷한 정도를 재는 <b>코사인 유사도</b>는 바로 두 점의 중심각의 코사인입니다. 검색·추천 AI가 매일 쓰는 "공 위의 거리"예요. 길이 차이를 지우고 방향(뜻)만 비교하는 것이 이점입니다.</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s1t"></div>
+  <div class="panel">
+    <div class="ptitle">서울 본부에서 출발하는 두 길 — <span style="color:var(--gc)">━ 대원(최단)</span> · <span style="color:var(--rl)">┅ 해도 직선(항정선)</span></div>
+    <div class="ctrl"><div class="group" role="group" aria-label="목적지"><span class="glabel">목적지</span><span id="b1"></span></div></div>
+    <div class="two">
+      <div><canvas class="cv" id="cv1a" aria-label="태평양 중심 메르카토르 해도 위의 두 길"></canvas><p class="cvcap">해도(메르카토르). 위로 갈수록 땅이 늘어나 그려진다.</p></div>
+      <div><canvas class="cv" id="cv1b" aria-label="지구본 위의 두 길. 끌어서 돌릴 수 있음"></canvas><p class="cvcap">지구본. 끌어서 돌려 보세요.</p></div>
+    </div>
+    <div class="minis"><div class="mini g"><span>대원 거리 (최단)</span><b id="m1a">—</b></div><div class="mini r"><span>해도 직선(항정선) 거리</span><b id="m1b">—</b></div><div class="mini a"><span>해도 직선이 더 긴 정도</span><b id="m1c">—</b></div><div class="mini m"><span>출발 방위 (북 = 0°)</span><b id="m1d">—</b></div></div>
+    <div class="insight" id="i1" aria-live="polite"></div>
+  </div>
+  <div data-dlg="s1z"></div>
+  <div class="hist"><b>30초 역사 — 유클리드의 다섯 번째 약속</b> 기원전 300년 무렵 유클리드는 기하를 다섯 개의 약속(공준)에서 시작했습니다. 다섯째인 평행선 공준은 "직선 밖의 한 점을 지나 그 직선과 만나지 않는 직선은 하나뿐"이라는 내용과 같습니다. 앞의 넷과 달리 당연해 보이지 않아, 2,000년 동안 수학자들이 나머지 넷에서 이끌어 내려 했지만 실패했습니다. 공 위에서는 이 약속이 깨집니다. 대원 두 개는 반드시 두 점에서 만나므로 <b>평행선이 하나도 없습니다</b>. 적도에서 나란히 북쪽으로 출발한 배 두 척은 북극에서 만납니다.
+    <p class="fix">원자료는 "증명 실패가 평행선 공준 없는 기하도 모순이 없음을 증명했다"고 쓰지만, 이 페이지에서는 바꿉니다. 모순이 없음을 보인 것은 실패가 아니라 <b>모형</b>입니다(벨트라미 1868, 뒤이어 클라인·푸앵카레). 그것도 "유클리드 기하가 모순이 없다면 쌍곡 기하도 모순이 없다"는 상대적인 결과입니다.</p></div>
+  <div class="assume"><b>이 단계의 가정</b> 지구는 반지름 6,371 km의 공으로 봅니다. 실제 지구는 적도 쪽이 약 21 km 더 볼록해서, 먼 거리에서 최대 0.5% 안팎의 차이가 생깁니다. 바다 위 실제 항로는 땅·얼음·날씨·해류 때문에 대원을 그대로 따르지 못합니다.</div>
+  <p class="lim"><b>이 단계의 한계</b> 중심각을 "주어진 값"으로 썼습니다. 위도·경도만으로 중심각을 구하는 방법은 단계 ②에서 봅니다.</p>
+  <div class="quiz" data-quiz="s1"></div>
+</div></section>
+
+<!-- 단계 2 -->
+<section class="sec" id="s2" aria-labelledby="h-s2"><div class="wrap">
+  <h2 id="h-s2"><span class="hex">2</span>단계 ② — 위치와 거리: 별과 구면 코사인 법칙 <span class="sub">X2 · 통신·별 관측 담당</span></h2>
+  <span class="tag">방법: 항해 삼각형</span><span class="tag">일상: 위도 1°는 어디서나 약 111 km, 경도 1°는 아니다</span>
+  <div data-dlg="s2a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 위도·경도 두 쌍만 알 때, 두 지점의 거리(중심각)를 구해야 한다.</li>
+      <li>앞 방법의 한계: 위도 차와 경도 차를 km로 바꿔 피타고라스에 넣으면, 위도가 높을수록 경도 1°가 짧아지는 것을 놓친다(적도 111 km, 서울 88 km, 부베섬 65 km).</li>
+      <li><b>이 방법의 해법: 북극·출발지·도착지를 꼭짓점으로 한 삼각형(항해 삼각형)을 만들고, 구면 코사인 법칙으로 세 번째 변을 구한다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 북극에서 두 지점까지 줄 두 개를 늘이고, 두 줄이 벌어진 각(경도 차)을 재면 두 지점 사이 줄의 길이가 정해집니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e04" alt="" aria-hidden="true"><p>cos a = cos b cos c + sin b sin c cos A … 글자가 너무 많아요! 이게 뭘 계산하는 거예요?</p></div>
+      <p><b>학교 수학으로 보면</b> 고등학교 <b>코사인법칙</b> a² = b² + c² − 2bc·cos A의 공 버전입니다. 두 변과 끼인각을 알면 맞은편 변이 정해진다는 생각이 같아요. 삼각형이 아주 작으면 평면 코사인법칙과 거의 같아집니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>b = 90° − 서울 위도</td><td>북극에서 서울까지의 중심각 = 90 − 37.57 = 52.43°</td></tr>
+        <tr><td>c = 90° − 섬 위도</td><td>북극에서 클리퍼턴까지 = 90 − 10.30 = 79.70°</td></tr>
+        <tr><td>A = 경도 차</td><td>북극에서 두 줄이 벌어진 각. 126.98° − (−109.22°) = 236.20°, 짧은 쪽으로 360 − 236.20 = 123.80°</td></tr>
+        <tr><td>a</td><td>구하는 중심각(서울–섬)</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> cos 52.43° = 0.6097, cos 79.70° = 0.1788, sin 52.43° = 0.7926, sin 79.70° = 0.9839, cos 123.80° = −0.5563. cos a = 0.6097 × 0.1788 + 0.7926 × 0.9839 × (−0.5563) = 0.1090 − 0.4338 = <b>−0.3248</b>. 그러면 a = 108.95° → 단계 ①의 12,115 km와 같습니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>북극에서 잰 줄 두 개와 벌어진 각만 있으면 되네요. 경도가 같으면(A = 0°) 그냥 두 줄 길이의 차이고요!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>남반구의 밤하늘에는 하늘의 남극점이 지평선에서 그 자리의 위도만큼 떠 있습니다. 남십자자리로 그 점을 찾아 높이를 재면 위도가 나옵니다. 경도는 시계가 필요합니다. 태양이 가장 높이 뜬 시각이 기준 시각(그리니치)과 1시간 다르면 경도는 15° 다릅니다.</div>
+    <div><div class="tr">인공지능에서는</div>배달·항공·선박 경로 AI는 같은 법칙을 반올림 오차에 강하게 바꾼 하버사인 공식으로 수백만 쌍의 거리를 순식간에 계산합니다. 실제 바다의 조난 신호는 <b>국제 위성 수색 구조 체계(Cospas-Sarsat)</b>가 받습니다. 406 MHz 비컨 신호를 위성이 잡고, 지상국이 위치를 계산해 구조 기관에 알립니다.</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s2t"></div>
+  <div class="panel">
+    <div class="ptitle">항해 삼각형 — 북극 ★ · 서울 본부 ● · 섬 ◆</div>
+    <div class="ctrl"><div class="group" role="group" aria-label="섬 고르기"><span class="glabel">섬</span><span id="b2"></span></div>
+      <div class="group"><label class="glabel" for="r2">평면 계산(피타고라스)도 보기</label><input type="checkbox" id="r2" checked></div></div>
+    <div class="two">
+      <div><canvas class="cv" id="cv2" aria-label="북극·본부·섬을 잇는 항해 삼각형이 그려진 지구본"></canvas><p class="cvcap">지구본은 끌어서 돌릴 수 있습니다.</p></div>
+      <div class="tblwrap"><table class="cmp steptbl" id="t2" aria-label="구면 코사인 법칙 손계산 표"></table></div>
+    </div>
+    <div class="minis"><div class="mini m"><span>b (북극–서울)</span><b id="m2a">—</b></div><div class="mini m"><span>c (북극–섬) · A (경도 차)</span><b id="m2b">—</b></div><div class="mini g"><span>a → 거리 (구면 코사인 법칙)</span><b id="m2c">—</b></div><div class="mini r"><span>평면 계산(피타고라스)</span><b id="m2d">—</b></div></div>
+    <div class="insight" id="i2" aria-live="polite"></div>
+  </div>
+  <div data-dlg="s2z"></div>
+  <div class="aibox"><div class="aihead"><span class="aitag">AI 판단 코너</span>"위도 차·경도 차로 피타고라스", 믿어도 될까?</div>
+    <p>주판봇이 "부베섬까지 17,132 km, 연료를 그만큼 실어라"라고 보고했습니다. 위도 차·경도 차에 111 km를 곱해 피타고라스로 계산한 값입니다. 확인 질문 두 개로 따져 보세요.</p>
+    <ol><li>가정이 맞나? — "경도 1°는 어디서나 111 km"라는 가정. 위 표의 일상 상자에서 부베섬 근처 경도 1°는 몇 km였나요?</li>
+      <li>숫자가 그럴듯한가? — 지구 둘레의 절반은 약 20,015 km입니다. 17,132 km는 거의 지구 반대편까지의 거리예요. 서울과 부베섬이 정말 그렇게 반대편인가요?</li></ol>
+    <p class="aiverdict"><b>판정</b> 실제 대원 거리는 15,422 km. 평면 계산은 1,710 km(11%) 더 많게 잡았습니다. 연료를 넉넉히 싣는 쪽이라 위험해 보이지 않지만, 같은 식으로 "가장 가까운 섬 먼저" 순서를 정하면 순서가 뒤바뀔 수 있습니다.</p></div>
+  <div class="hist"><b>30초 역사 — 하늘의 공이 땅의 공을 가르쳤다</b><ul>
+    <li>공 위 삼각형의 계산(구면 삼각법)은 별의 움직임을 예측하는 천문학에서 시작했습니다. 테오도시우스의 『구면론』(기원전 2~1세기)이 공 위 원들의 성질을 정리했습니다.</li>
+    <li>프톨레마이오스의 『지리학』(150년 무렵)은 수천 곳의 위도·경도와 지도 그리는 법을 남겼습니다. <span class="fix" style="display:inline;border:0;padding:0">원자료의 "대원 항로를 그렸다"는 이 페이지에서 "위도·경도 목록과 투영법을 남겼다"로 바꿉니다.</span></li>
+    <li>알비루니(11세기 초)는 산 위에서 지평선이 내려간 각을 재 지구 반지름을 계산했고, 메카 방향(키블라)을 구면 계산으로 구했습니다. 나시르 알딘 알투시(13세기)는 구면 삼각법을 천문학에서 떼어 독립된 수학으로 정리했습니다.</li></ul></div>
+  <div class="assume"><b>이 단계의 가정</b> 별 관측과 시계에는 오차가 있습니다. 위도 0.1°의 오차는 약 11 km의 위치 오차입니다. 실제 구조에서는 위성 위치(GNSS)와 비컨 신호를 함께 씁니다.</div>
+  <p class="lim"><b>이 단계의 한계</b> 점 두 개 사이의 거리만 구했습니다. 점이 세 개가 되면 삼각형이 생기고, 그 삼각형은 평면과 다르게 행동합니다 → 단계 ③.</p>
+  <div class="quiz" data-quiz="s2"></div>
+</div></section>
+
+<!-- 단계 3 -->
+<section class="sec" id="s3" aria-labelledby="h-s3"><div class="wrap">
+  <h2 id="h-s3"><span class="hex">3</span>단계 ③ — 세 섬의 삼각형: 각을 더하면 240° <span class="sub">X3 · 수색 담당</span></h2>
+  <span class="tag">방법: 넘친 각(구면 과잉)</span><span class="tag">설정: 세 섬 · 1/8 조각 · 작은 삼각형</span>
+  <div data-dlg="s3a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 세 섬으로 둘러싸인 바다가 얼마나 넓은지 알아야 수색 계획을 세운다.</li>
+      <li>앞 방법의 한계: 평면에서는 세 각의 합이 늘 180°이고 넓이는 ½ × 밑변 × 높이. 공 위 삼각형에는 둘 다 맞지 않는다.</li>
+      <li><b>이 방법의 해법: 세 각의 합이 180°를 넘친 양(넘친 각, 구면 과잉)에 R²를 곱하면 삼각형의 넓이가 된다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 귤 껍질 조각은 평평하게 눌러 펴면 가장자리가 찢어집니다. 껍질이 굽은 만큼 각이 "넘칩니다".</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>각도에 R²를 곱하면 넓이라고요? 각도랑 넓이가 어떻게 이어져요?</p></div>
+      <p><b>학교 수학으로 보면</b> 중학교 <b>부채꼴의 넓이</b> = ½ × r² × θ(라디안)와 닮았습니다. 각(라디안)에 길이의 제곱을 곱하면 넓이가 됩니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>α + β + γ</td><td>세 각의 합("알파·베타·감마")</td></tr>
+        <tr><td>E = α + β + γ − 180°</td><td>넘친 각. 평면이면 0</td></tr>
+        <tr><td>넓이 = E(라디안) × R²</td><td>공 위 삼각형의 넓이</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 북극과 적도 위 두 점(경도 0°, 90°)을 이으면 세 각이 모두 90°, 합 270°, 넘친 각 90° = 1.5708 라디안. 넓이 = 1.5708 × 6,371² = <b>63,758,059 km²</b>. 지구 겉넓이(4 × 3.1416 × 6,371²)의 정확히 1/8입니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e01" alt="" aria-hidden="true"><p>지구를 여덟 조각으로 나눈 한 조각이네요! 각 세 개만 재면 넓이까지 나와요.</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>지구본에 테이프로 큰 삼각형을 붙여 보면 귀퉁이가 뜹니다. 손바닥만 한 삼각형은 잘 붙고요. 작은 삼각형일수록 넘친 각이 0에 가까워 평면처럼 다뤄도 됩니다.</div>
+    <div><div class="tr">인공지능에서는</div>지도·자율주행 AI는 좁은 지역은 평면 좌표로 바꿔 빠르게 계산하고, 넓은 영역에서만 공 계산을 씁니다. "얼마나 넓으면 평면 계산이 틀리나"를 정하는 기준이 넘친 각입니다. 데이터의 굽음을 재는 이런 도구로, 데이터를 평면·공·말안장 중 어디에 놓을지 고르는 연구도 있습니다(단계 ④·⑦).</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s3t"></div>
+  <div class="panel">
+    <div class="ptitle">공 위의 삼각형 — 세 변은 모두 대원</div>
+    <div class="ctrl"><div class="group" role="group" aria-label="삼각형 고르기"><span class="glabel">삼각형</span><span id="b3"></span></div>
+      <div class="group"><label class="glabel" for="r3">크기 (가운데로 줄이기)</label><input type="range" id="r3" min="0.05" max="1" step="0.05" value="1"><span class="val" id="v3">100%</span></div></div>
+    <canvas class="cv tall" id="cv3" aria-label="세 점을 잇는 공 위 삼각형과 각"></canvas>
+    <div class="minis"><div class="mini m"><span>세 각</span><b id="m3a" style="font-size:16px">—</b></div><div class="mini a"><span>각의 합</span><b id="m3b">—</b></div><div class="mini r"><span>넘친 각</span><b id="m3c">—</b></div><div class="mini g"><span>넓이 (지구 겉넓이 대비)</span><b id="m3d" style="font-size:16px">—</b></div></div>
+    <div class="insight" id="i3" aria-live="polite"></div>
+  </div>
+  <div data-dlg="s3z"></div>
+  <div class="assume"><b>이 단계의 가정</b> 세 섬을 잇는 변은 대원 호로 그렸습니다. 실제 수색 구역은 해류·날씨·남극해 얼음 경계를 따라 정합니다. 넓이는 바다와 땅을 가리지 않은 값입니다.</div>
+  <div class="bridge gen"><b>그래서 다음은 곡률입니다</b> 넘친 각은 "삼각형이 둘러싼 곳이 얼마나 굽었나"를 모두 더한 값입니다(가우스-보네 정리). 그렇다면 굽은 정도 자체는 어떻게 잴까요?</div>
+  <div class="quiz" data-quiz="s3"></div>
+</div></section>
+
+<!-- 단계 4 -->
+<section class="sec" id="s4" aria-labelledby="h-s4"><div class="wrap">
+  <h2 id="h-s4"><span class="hex">4</span>단계 ④ — 굽음은 안에서 잰다: 곡률과 수색 원 <span class="sub">X1·X2·X3이 함께</span></h2>
+  <span class="tag">방법: 원 둘레로 곡률 재기</span><span class="tag">일상: 종이로 원통은 만들어도 공은 못 싼다</span>
+  <div data-dlg="s4a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 표면 밖으로 나가지 않고도 땅이 굽었는지, 얼마나 굽었는지 알고 싶다.</li>
+      <li>앞 방법의 한계: 우주에서 내려다보는 방법(밖에서 보기, 외재)은 늘 쓸 수 없다. 인공지능의 데이터 공간처럼 "밖"이 없는 공간도 있다.</li>
+      <li><b>이 방법의 해법: 표면 안에서 원을 그려 둘레를 잰다. 같은 반지름에서 둘레가 평면(2πr)보다 짧으면 공처럼(K &gt; 0), 길면 말안장처럼(K &lt; 0) 굽었다. 가우스는 이 굽음(곡률)이 표면 안에서만으로 정해짐을 증명했다(놀라운 정리, 1827).</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 종이를 말아 원통을 만들어도 종이 위 그림은 늘어나지 않습니다. 원통은 "안에서 보면" 평평(K = 0)해요. 공은 종이로 구김 없이 쌀 수 없습니다. 그게 진짜 굽음입니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e04" alt="" aria-hidden="true"><p>곡률이 음수일 수도 있다고요? 덜 굽은 게 아니라 "반대로" 굽었다는 거예요?</p></div>
+      <p><b>학교 수학으로 보면</b> 원의 둘레 <b>2πr</b>과 <b>사인 함수</b>입니다. 각 x가 작을 때 sin x는 x와 거의 같고, x가 커질수록 x보다 작아집니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>평면: 2πr</td><td>반지름에 정비례</td></tr>
+        <tr><td>공: 2πR·sin(r ÷ R)</td><td>반지름이 클수록 평면보다 덜 늘어남 (K = 1/R²)</td></tr>
+        <tr><td>말안장: 2πR·sinh(r ÷ R)</td><td>반지름이 클수록 평면보다 빨리 늘어남 (K = −1/R²). sinh는 "쌍곡 사인"</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 본부 헬기가 반지름 r = 3,000 km 원을 그리며 순찰한다면, r ÷ R = 3,000 ÷ 6,371 = 0.4709, sin 0.4709 = 0.4537. 공 위 둘레 = 2 × 3.1416 × 6,371 × 0.4537 = <b>18,161 km</b>. 평면 공식 2 × 3.1416 × 3,000 = 18,850 km보다 689 km(3.7%) 짧습니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>둘레가 덜 늘면 공, 더 늘면 말안장. 원 하나만 그려 보면 안에서도 알 수 있네요!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>축구공은 평평한 오각형 12장과 육각형 20장을 이어 만듭니다. 육각형만으로는 공이 닫히지 않아, 귀퉁이를 조금씩 비우는 오각형이 굽음을 만들어 줍니다. 감자칩이나 말 안장은 가운데에서 한쪽은 위로, 다른 쪽은 아래로 휜 K &lt; 0 모양입니다.</div>
+    <div><div class="tr">인공지능에서는</div>데이터의 모양에 맞는 곡률의 공간을 고르면 같은 차원으로 더 정확하게 표현할 수 있다는 연구가 있습니다. 고리·주기 구조는 공(K &gt; 0), 나무처럼 퍼지는 계층 구조는 말안장(K &lt; 0), 격자 구조는 평면(K = 0)이 잘 맞습니다. 여러 곡률의 공간을 섞어 쓰는 방법도 나왔습니다.</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s4t"></div>
+  <div class="panel">
+    <div class="ptitle">같은 반지름의 수색 원, 세 곳에서의 둘레 — <span style="color:var(--gc)">공</span> · <span style="color:var(--muted)">평면</span> · <span style="color:var(--rl)">말안장</span> (곡률 반지름 6,371 km)</div>
+    <div class="ctrl"><div class="group"><label class="glabel" for="r4">수색 반지름 r</label><input type="range" id="r4" min="100" max="6000" step="100" value="3000"><span class="val" id="v4">3,000 km</span></div></div>
+    <canvas class="cv" id="cv4" aria-label="반지름에 따른 원 둘레 세 곡선"></canvas>
+    <div class="minis"><div class="mini m"><span>평면 둘레 2πr</span><b id="m4a">—</b></div><div class="mini g"><span>공 위 둘레</span><b id="m4b">—</b></div><div class="mini r"><span>말안장 둘레</span><b id="m4c">—</b></div><div class="mini a"><span>공 − 평면</span><b id="m4d">—</b></div></div>
+    <div class="insight" id="i4" aria-live="polite"></div>
+  </div>
+  <div data-dlg="s4z"></div>
+  <div class="tblwrap"><table class="cmp"><caption style="text-align:left;font-weight:700;padding:4px 0">세 기하 한눈에 (원자료 7장을 바탕으로 정리)</caption><thead><tr><th>기하</th><th>곡률 K</th><th>직선 밖 한 점을 지나는 평행선</th><th>삼각형 각의 합</th><th>최단 길</th><th>반지름 r 원의 둘레</th></tr></thead><tbody>
+    <tr><td>유클리드 (평면)</td><td>0</td><td>정확히 1개</td><td>180°</td><td>직선</td><td>2πr</td></tr>
+    <tr><td>구면 (공)</td><td>&gt; 0</td><td>0개 (모두 만남)</td><td>&gt; 180°</td><td>대원의 호</td><td>2πr보다 짧다</td></tr>
+    <tr><td>쌍곡 (말안장)</td><td>&lt; 0</td><td>무수히 많음</td><td>&lt; 180°</td><td>쌍곡 측지선</td><td>2πr보다 길다</td></tr></tbody></table></div>
+  <div class="hist"><b>30초 역사 — 측량에서 다양체까지</b><ul>
+    <li>가우스는 하노버 왕국을 측량하며 곡면을 다시 생각했고, 곡률이 표면 안에서만으로 정해진다는 "놀라운 정리"를 1827년에 발표했습니다. <span class="fix" style="display:inline;border:0;padding:0">원자료의 "유럽 측지 측량"은 "하노버 왕국 측량"으로 바꿉니다.</span></li>
+    <li>1820~30년대 보여이와 로바쳅스키는 평행선이 여러 개인 기하(쌍곡 기하)를 따로따로 발표했습니다. 보여이는 아버지에게 보낸 편지에 "무에서 이상한 새 우주를 만들었다"고 썼습니다.</li>
+    <li>1854년 리만은 강연 「기하학의 바탕에 놓인 가설에 대하여」에서 어떤 차원이든 "작게 보면 평평하고, 거리를 재는 자(계량)를 자리마다 다르게 가진" 공간 — 다양체 — 을 제안했습니다. 굽음을 늘 안에서 재는 방법입니다.</li></ul></div>
+  <div class="assume"><b>이 단계의 가정</b> 말안장 곡선은 곡률이 −1/6,371²로 어디서나 같은 "이상적인 쌍곡 평면"의 값입니다. 실제 말안장 모양 물건은 자리마다 곡률이 다릅니다.</div>
+  <p class="lim"><b>이 단계의 한계</b> 굽었다는 것은 알았습니다. 그런데 굽은 곳에서 "어느 쪽으로 얼마나"를 평면처럼 주고받으려면? → 단계 ⑤.</p>
+  <div class="quiz" data-quiz="s4"></div>
+</div></section>
+
+<!-- 단계 5 -->
+<section class="sec" id="s5" aria-labelledby="h-s5"><div class="wrap">
+  <h2 id="h-s5"><span class="hex">5</span>단계 ⑤ — 본부에서 펼친 지도: 방향과 거리의 화살표 <span class="sub">X1 · X2</span></h2>
+  <span class="tag">방법: 접평면 · 로그 사상 · 지수 사상</span><span class="tag">일상: "북동쪽으로 12,115 km"</span>
+  <div data-dlg="s5a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 구조선에 무전으로 "어느 방향으로 얼마나"를 알려 줘야 한다. 굽은 지구의 위치를 평평한 숫자 두 개로 주고받고 싶다.</li>
+      <li>앞 방법의 한계: 단계 ④처럼 공은 평면으로 구김 없이 펼 수 없다. 해도는 방위는 맞지만 거리가 늘어나고, 지구 전체를 정확히 펼친 지도 한 장은 없다.</li>
+      <li><b>이 방법의 해법: 본부 한 점에 평평한 판(접평면)을 대고, 섬마다 "출발 방향 + 대원 거리"를 화살표로 그린다(로그 사상). 거꾸로 화살표대로 대원을 따라가면 섬에 도착한다(지수 사상). 본부에서 잰 방향과 거리만큼은 정확하다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> "북동쪽 59.8° 방향으로 12,115 km 직진" — 이 화살표 하나가 클리퍼턴섬의 주소입니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>Log랑 Exp요? 학교에서 배운 로그 함수, 지수 함수랑 같은 거예요?</p></div>
+      <p><b>학교 수학으로 보면</b> 이름만 빌려 온 것이고 계산은 다릅니다. 닮은 점은 <b>서로 되돌리는 짝</b>이라는 것 — log(eˣ) = x처럼 Exp(Log q) = q입니다. 화살표는 고등학교 <b>벡터</b>(크기와 방향)입니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>T<sub>p</sub>M</td><td>"티 피 엠". 점 p(본부)에 댄 평평한 판</td></tr>
+        <tr><td>Log<sub>p</sub>(q)</td><td>p에서 q로 향하는 화살표. 방향 = 출발 방위, 길이 = 대원 거리</td></tr>
+        <tr><td>Exp<sub>p</sub>(v)</td><td>화살표 v 방향으로 v의 길이만큼 대원을 따라간 도착점</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> Log<sub>본부</sub>(클리퍼턴) = 방위 59.8°, 길이 12,115 km. 동쪽 성분 12,115 × sin 59.8° = <b>10,473 km</b>, 북쪽 성분 12,115 × cos 59.8° = <b>6,090 km</b>. 이 화살표를 Exp로 되돌리면 다시 북위 10.30°, 서경 109.22°가 나옵니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e16" alt="" aria-hidden="true"><p>평평한 판 위의 화살표 하나에 방향과 거리가 다 들어 있고, 되돌리면 섬이 나오네요.</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>국제연합(UN) 깃발의 세계 지도가 바로 이렇게 북극을 기준으로 펼친 지도(정거 방위 도법)입니다. 가운데에서 잰 방향과 거리는 정확하지만, 가장자리로 갈수록 대륙이 옆으로 늘어납니다.</div>
+    <div><div class="tr">인공지능에서는</div>신경망의 보통 계산(더하기·곱하기)은 평평한 공간을 전제합니다. 굽은 공간의 데이터는 로그 사상으로 접평면에 펴서 보통 계산을 하고, 지수 사상으로 다시 굽은 공간에 돌려놓습니다. 쌍곡 신경망(단계 ⑦)과 다양체 위 최적화(단계 ⑥)가 이 짝을 씁니다. 원래 공간의 구조를 지키면서 익숙한 계산을 그대로 쓸 수 있는 것이 이점입니다.</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s5t"></div>
+  <div class="panel">
+    <div class="ptitle">서울 본부에서 펼친 지도 — 가운데 = 본부, 바깥 원 = 지구 반대편(20,015 km)</div>
+    <div class="ctrl"><div class="group" role="group" aria-label="섬 두 곳 비교"><span class="glabel">재 볼 두 섬</span><span id="b5"></span></div></div>
+    <canvas class="cv tall" id="cv5" aria-label="본부를 가운데 둔 정거 방위 지도와 세 섬의 화살표"></canvas>
+    <div class="minis"><div class="mini m"><span>본부→섬 화살표 (방위·길이)</span><b id="m5a" style="font-size:15px">—</b></div><div class="mini a"><span>펼친 지도에서 자로 잰 섬–섬</span><b id="m5b">—</b></div><div class="mini g"><span>실제 섬–섬 (대원)</span><b id="m5c">—</b></div><div class="mini r"><span>늘어난 정도</span><b id="m5d">—</b></div></div>
+    <div class="insight" id="i5" aria-live="polite"></div>
+  </div>
+  <div data-dlg="s5z"></div>
+  <div class="side-note"><b>곁가지 — 화살표를 들고 한 바퀴 돌면 (평행 이동) · 이름만 알아 두면 됩니다</b> X2가 화살표 하나를 들고 부베섬 → 클리퍼턴섬 → 허드섬 → 부베섬으로 대원을 따라 걷습니다. 걷는 내내 화살표를 "돌리지 않고" 들고 갑니다. 그런데 출발점에 돌아와 보면 화살표가 <b>59.9°</b> 돌아가 있습니다. 단계 ③의 넘친 각과 같은 값이에요. 평평한 곳에서는 0°입니다. 굽은 곳에서 "돌리지 않고 옮기기"를 정하는 규칙에는 레비치비타 접속(굽은 곳의 "똑바로"를 정하는 규칙)이라는 이름이, 한 바퀴 돌았을 때 어긋나는 정도를 방향마다 재는 도구에는 리만 곡률 텐서라는 이름이 붙어 있습니다(원자료 12·14장). 평평한 곳에서는 어긋남이 0이라, 이 어긋남이 곧 굽음의 증거입니다. 자세한 이야기는 <a href="https://adminmrobo.github.io/covariant_chase_lab/">주판봇의 초파리 추적 대작전(공변미분)</a>에서 이어집니다.</div>
+  <div class="assume"><b>이 단계의 가정</b> 이 펼친 지도는 본부 한 점에서만 방향·거리가 정확합니다. 본부 정반대편(남위 37.57°, 서경 53.02°)은 한 점인데 지도에서는 바깥 원 전체로 펼쳐집니다.</div>
+  <p class="lim"><b>이 단계의 한계</b> 화살표는 "한 점에서 본 세상"입니다. 여러 점을 함께 고려해 가장 좋은 자리를 찾으려면, 화살표를 따라 조금씩 걸으며 판을 옮겨야 합니다 → 단계 ⑥.</p>
+  <div class="quiz" data-quiz="s5"></div>
+</div></section>
+
+<!-- 단계 6 -->
+<section class="sec" id="s6" aria-labelledby="h-s6"><div class="wrap">
+  <h2 id="h-s6"><span class="hex">6</span>단계 ⑥ — 중계 비행선 자리: 지구 위 경사하강 <span class="sub">X3 · 주판봇</span></h2>
+  <span class="tag">방법: 리만 경사하강 (지구 위 평균)</span><span class="tag">설정: 보폭 η 0.5 · 1 · 1.5 · 2.1</span>
+  <div data-dlg="s6a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 세 섬 모두와 무전을 이어 줄 중계 비행선 한 대를 띄운다. 세 섬까지 거리 제곱의 합이 가장 작은 곳(지구 위 평균)을 찾고 싶다.</li>
+      <li>앞 방법의 한계: 세 섬의 3차원 좌표를 그냥 평균 내면 지구 속 3,121 km 깊이에 점이 생긴다. 땅 위로 끌어올려도 가장 좋은 자리가 아니고, 위도·경도를 평균 내면 더 나빠진다.</li>
+      <li><b>이 방법의 해법: 지금 자리에서 세 섬으로 향하는 화살표(로그 사상)를 평균 내면 "비용이 가장 빨리 줄어드는 방향"이 된다. 그 화살표를 보폭만큼 따라 지구 위로 걷고(지수 사상), 새 자리에서 다시 잰다. 화살표가 0이 될 때까지 되풀이한다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 세 섬에서 비행선에 고무줄을 걸어 당기는데, 고무줄이 지구 표면을 따라 걸려 있습니다. 세 힘이 맞비기는 곳에서 비행선이 멈춥니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e09" alt="" aria-hidden="true"><p>왜 거리를 그냥 더하지 않고 제곱해서 더해요?</p></div>
+      <p><b>학교 수학으로 보면</b> <b>평균과 이차함수</b>입니다. 수직선 위의 점 1, 2, 6에 대해 (x − 1)² + (x − 2)² + (x − 6)²이 가장 작은 x는 평균 3입니다(이차함수의 꼭짓점). 제곱은 먼 곳에 더 큰 벌점을 줍니다. 거리 3과 4는 합하면 7이지만 제곱하면 9 + 16 = 25로, 먼 쪽이 더 크게 반영됩니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>f(x) = Σ d(x, 섬)²</td><td>비용. 비행선 자리 x에서 세 섬까지 대원 거리(천 km)의 제곱을 더한 값</td></tr>
+        <tr><td>g = (Log<sub>x</sub>섬₁ + Log<sub>x</sub>섬₂ + Log<sub>x</sub>섬₃) ÷ 3</td><td>세 화살표의 평균 = 비용이 가장 빨리 줄어드는 방향(리만 기울기의 반대)</td></tr>
+        <tr><td>x ← Exp<sub>x</sub>(η · g)</td><td>화살표를 보폭 η만큼 따라 지구 위로 한 걸음</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 본부(서울)에서 시작합니다. 세 화살표의 길이는 15,422 · 12,115 · 11,318 km, 평균 화살표는 5,205 km입니다. 보폭 1로 한 걸음 가면 남위 6.28°, 동경 109.41°(자바섬 남쪽 바다)에 닿고, 비용은 512.7에서 <b>394.9</b>로 줄어듭니다. 18걸음 뒤 <b>남위 64.92°, 서경 61.74°</b>(남극 반도 근처 상공)에서 멈추고, 비용은 139.0입니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>수직선의 평균을 공 위로 옮긴 거네요. "평균 = 제곱 합이 가장 작은 곳"이었어요!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>세 친구 집의 가운데에서 만나기로 했을 때, 지도 앱이 "직선 가운데"가 아니라 실제 이동 거리로 약속 장소를 고르는 것과 같습니다. 거리를 어떻게 재느냐가 바뀌면 "가운데"도 바뀝니다.</div>
+    <div><div class="tr">인공지능에서는</div>"축들이 서로 직각이어야 한다", "길이가 1이어야 한다" 같은 조건이 붙은 문제(주성분 분석의 축, 회전 행렬, 정규화된 임베딩)의 답은 굽은 공간(슈티펠·그라스만 다양체)에 삽니다. 보통 경사하강은 한 걸음마다 조건을 깨뜨려 다시 맞춰야 하지만, 리만 경사하강은 처음부터 굽은 공간 위로만 걷습니다. 뇌파(EEG)의 공분산 행렬을 "SPD 행렬 공간 위의 평균"으로 다루는 뇌-컴퓨터 인터페이스 분류기도 지금 계산한 지구 위 평균의 행렬판입니다. 직접 해 보려면 파이썬 도구 Geoopt(파이토치용)나 Pymanopt를 씁니다.</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s6t"></div>
+  <div class="panel">
+    <div class="ptitle">비행선의 발자국 — <span style="color:var(--gc)">● 지구 위 경사하강</span> · <span style="color:var(--amber)">▲ 좌표 평균을 끌어올린 점</span> · <span style="color:var(--rl)">■ 위도·경도 평균</span></div>
+    <div class="ctrl"><div class="group" role="group" aria-label="보폭"><span class="glabel">보폭 η</span><span id="b6"></span></div>
+      <div class="group"><button class="bt" type="button" id="b6s">한 걸음</button><button class="bt primary" type="button" id="b6p">끝까지</button><button class="bt" type="button" id="b6r">처음으로</button></div></div>
+    <div class="two">
+      <div><canvas class="cv" id="cv6a" aria-label="지구본 위 비행선 발자국과 세 섬"></canvas><p class="cvcap">지구본은 끌어서 돌릴 수 있습니다.</p></div>
+      <div><canvas class="cv" id="cv6b" aria-label="걸음 수에 따른 비용 곡선"></canvas><p class="cvcap">걸음마다 비용(세 섬까지 거리 제곱 합, 천 km²)</p></div>
+    </div>
+    <div class="minis"><div class="mini m"><span>걸음 수</span><b id="m6a">—</b></div><div class="mini g"><span>비용 (작을수록 좋음)</span><b id="m6b">—</b></div><div class="mini a"><span>비행선 위치</span><b id="m6c" style="font-size:15px">—</b></div><div class="mini r"><span>평균 화살표 길이</span><b id="m6d">—</b></div></div>
+    <div class="insight" id="i6" aria-live="polite"></div>
+  </div>
+  <div class="loop5" aria-label="다양체 위 최적화 반복 고리 다섯 단계">
+    <div><b>① 지금 자리</b>x에서 시작 (처음엔 본부)</div>
+    <div><b>② 접평면 기울기</b>세 섬 화살표의 평균 = 리만 기울기의 반대</div>
+    <div><b>③ 방향·보폭</b>그 화살표에 보폭 η를 곱함</div>
+    <div><b>④ 곡면으로 되돌리기</b>지수 사상(또는 더 싼 근사인 리트랙션)으로 한 걸음</div>
+    <div><b>⑤ 화살표 옮기기</b>앞 걸음 정보를 쓰는 방법이면 새 자리로 옮김(벡터 수송). 이 페이지의 가장 단순한 방법에는 필요 없음</div>
+  </div>
+  <p class="fix">원자료 14장은 "리만 기울기 = 유클리드 기울기를 접평면에 수직으로 내린 것"이라고 씁니다. 이 말은 둘레 공간(여기서는 3차원)의 거리 재는 법을 그대로 물려받은 곡면일 때만 맞는다는 조건을 덧붙입니다.</p>
+  <div data-dlg="s6z"></div>
+  <div class="aibox"><div class="aihead"><span class="aitag">AI 판단 코너</span>"좌표를 평균 냈으니 끝", 믿어도 될까?</div>
+    <p>주판봇이 세 섬의 위도·경도를 평균 내 "남위 32.41°, 서경 10.78°에 비행선을 띄우자"고 보고했습니다. 확인 질문 두 개로 따져 보세요.</p>
+    <ol><li>가정이 맞나? — 위도·경도 평균은 "위도와 경도가 평평한 모눈"이라는 가정입니다. 경도는 서경 180°와 동경 180°가 같은 선인데, 평균은 그걸 모릅니다.</li>
+      <li>숫자가 그럴듯한가? — 그 자리의 비용은 183.9로, 지구 위 평균(139.0)보다 32% 큽니다. 클리퍼턴섬까지는 11,406 km로 오히려 더 멀어졌어요.</li></ol>
+    <p class="aiverdict"><b>판정</b> 좌표 평균은 "데이터가 평평한 곳에 있다"는 가정이 숨어 있는 계산입니다. 데이터가 사는 공간이 굽었으면, 평균도 그 공간 위에서 내야 합니다. 대결에서 날짜변경선 근처 섬으로 더 크게 확인합니다.</p></div>
+  <div class="assume"><b>이 단계의 가정</b> 비용을 "거리 제곱의 합"으로 정했습니다. 가장 먼 섬까지의 거리를 줄이는 기준을 쓰면 다른 자리가 나옵니다. 세 섬이 지구에 넓게 흩어지면 평균이 여러 개일 수 있는데, 이 세 섬은 출발점 6곳(적도·북반구·남극·태평양 등)에서 모두 같은 점으로 모이는 것을 확인했습니다. 남극 상공의 실제 비행은 날씨·연료 때문에 어렵습니다.</div>
+  <p class="lim"><b>이 단계의 한계</b> 지구는 어디나 똑같이 굽은 공(K &gt; 0)입니다. 데이터 중에는 반대로 굽은 공간이 더 잘 맞는 것도 있습니다 → 단계 ⑦.</p>
+  <div class="quiz" data-quiz="s6"></div>
+</div></section>
+
+<!-- 단계 7 -->
+<section class="sec" id="s7" aria-labelledby="h-s7"><div class="wrap">
+  <h2 id="h-s7"><span class="hex">7</span>단계 ⑦ — 연락망이 퍼지는 공간: 쌍곡 기하와 AI <span class="sub">구조대 모두</span></h2>
+  <span class="tag">방법: 푸앵카레 원판</span><span class="tag">일상: 조직도·족보·도서 분류</span>
+  <div class="bridge gen"><b>섬이 늘어나면</b> 구조를 마친 구조대는 다음 사고에 대비해 세계 구조 연락망을 만들기로 했습니다. 본부가 세 팀에 연락하고, 각 팀이 다시 세 명에게… 연락망은 나무처럼 퍼집니다.</div>
+  <div data-dlg="s7a"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 나무 모양 연락망(계층)을 그림 한 장에, "가지를 따라 가까운 사람은 그림에서도 가깝게" 그리고 싶다.</li>
+      <li>앞 방법의 한계: 평면 원판의 둘레는 반지름에 정비례(2πr)해서 늘지만, 연락받는 사람은 단계마다 3배씩 는다. 가장자리가 붐벼서 먼 사이도 이웃처럼 붙어 버린다.</li>
+      <li><b>이 방법의 해법: 둘레가 반지름보다 훨씬 빨리(지수적으로) 늘어나는 말안장 공간(K &lt; 0, 단계 ④)에 놓는다. 그 공간을 원판 하나에 그린 것이 푸앵카레 원판이다. 가장자리로 갈수록 자가 줄어들어, 그림에서 조금 움직여도 실제로는 크게 멀어진다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 가장자리로 갈수록 그림 속 물건이 작아지는 원 그림. 가장자리에는 끝없이 많은 자리가 숨어 있습니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다 <span class="sub">무전 · 부베섬</span></div>
+      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>원판 안인데 가장자리까지 거리가 끝이 없다고요? 원판은 반지름 1인데요?</p></div>
+      <p><b>학교 수학으로 보면</b> 고등학교 <b>지수함수와 로그함수</b>입니다. 연락받는 사람 수는 3, 9, 27, … 처럼 지수함수로 늘고, 푸앵카레 원판에서 그림 위 반지름 r의 실제 거리는 log((1 + r) ÷ (1 − r))입니다. r이 1에 다가가면 1 − r이 0에 가까워져 거리가 끝없이 커집니다.</p>
+      <table class="ez-tb"><thead><tr><th>그림 위 반지름 r</th><th>가운데에서 실제 거리</th></tr></thead><tbody>
+        <tr><td>0.5</td><td>log(1.5 ÷ 0.5) = log 3 = 1.10</td></tr>
+        <tr><td>0.9</td><td>2.94</td></tr>
+        <tr><td>0.99</td><td>5.29</td></tr>
+        <tr><td>0.999</td><td>7.60</td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 그림에서는 0.9 → 0.99 → 0.999로 0.09, 0.009만 움직였는데 실제 거리는 2.35, 2.31씩 늘어납니다(log는 자연로그). 가장자리에 자리가 넉넉한 이유입니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e01" alt="" aria-hidden="true"><p>그림에선 조금, 실제로는 많이! 그래서 3배씩 늘어나는 연락망이 다 들어가는 거네요.</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>회사 조직도, 족보, 도서관 분류표, 생물 분류(계·문·강·목·과·속·종)는 모두 위에서 아래로 갈수록 가지가 많아지는 나무입니다.</div>
+    <div><div class="tr">인공지능에서는</div><b>푸앵카레 임베딩</b>(니켈·키엘라, 2017)은 단어의 상하 관계(예: 동물 → 포유류 → 개)를 쌍곡 공간에 넣어, 평면 임베딩보다 훨씬 적은 차원으로 계층을 잘 되살렸다고 보고했습니다. 가운데에 가까울수록 넓은 개념, 가장자리일수록 구체적인 개념이 놓입니다. 그래프 신경망에서도 나무 모양 데이터는 쌍곡 공간, 고리 모양 데이터는 공 공간에 넣는 리만 GNN이 연구되고 있습니다.</div>
+  </div>
+  <div class="dialog lvtalk" data-dlg="s7t"></div>
+  <div class="panel">
+    <div class="ptitle">같은 연락망, 두 원판 — 왼쪽 평면 원판 · 오른쪽 푸앵카레 원판</div>
+    <div class="ctrl"><div class="group"><label class="glabel" for="r7a">연락 단계(깊이)</label><input type="range" id="r7a" min="1" max="6" step="1" value="4"><span class="val" id="v7a">4</span></div>
+      <div class="group"><label class="glabel" for="r7b">한 사람이 연락하는 수</label><input type="range" id="r7b" min="2" max="4" step="1" value="3"><span class="val" id="v7b">3</span></div></div>
+    <div class="two">
+      <div><canvas class="cv" id="cv7a" aria-label="평면 원판에 그린 나무 모양 연락망"></canvas><p class="cvcap">평면 원판: 단계마다 같은 간격으로 바깥에 놓음</p></div>
+      <div><canvas class="cv" id="cv7b" aria-label="푸앵카레 원판에 그린 나무 모양 연락망"></canvas><p class="cvcap">푸앵카레 원판: 단계마다 실제 거리 1.5씩 바깥에 놓음</p></div>
+    </div>
+    <div class="minis"><div class="mini m"><span>끝 단계 대원 수</span><b id="m7a">—</b></div><div class="mini r"><span>평면: 이웃 비율</span><b id="m7b">—</b></div><div class="mini g"><span>푸앵카레: 이웃 비율</span><b id="m7c">—</b></div><div class="mini a"><span>전체 인원</span><b id="m7d">—</b></div></div>
+    <p class="muted" style="font-size:13px">이웃 비율 = 이웃한 두 끝 대원의 원판 위 거리 ÷ 가지를 따라 잰 거리(둘의 상관까지 갔다 오는 길). 나무 모양을 그대로 지킬수록 일정하게 유지되고, 붐빌수록 0에 가까워집니다. 그림의 가지는 단순하게 직선으로 그렸습니다(푸앵카레 원판의 실제 최단 길은 가장자리에 수직인 원호).</p>
+    <div class="insight" id="i7" aria-live="polite"></div>
+  </div>
+  <div data-dlg="s7z"></div>
+  <div class="hist"><b>30초 역사 — 쌍곡 공간을 그리는 여러 방법</b><ul>
+    <li><b>푸앵카레 원판(공)</b>: 반지름 1/√|K|인 원판(공) 안을 쓰는 지도. 각도는 정확하고, 최단 길은 가장자리에 수직인 원호입니다. <span class="fix" style="display:inline;border:0;padding:0">원자료 8장의 깨진 정의 기호는 ‖x‖ &lt; 1/√|K|로 바로잡습니다.</span></li>
+    <li><b>로런츠(쌍곡면) 모형</b>: 시간 축이 하나 있는 민코프스키 공간에서, 시간 좌표가 양수인 쌍곡면 위쪽 한 장을 씁니다. 원판 가장자리에서 생기는 숫자 계산의 불안정을 피할 수 있어 AI 구현에서 자주 함께 씁니다. <span class="fix" style="display:inline;border:0;padding:0">원자료의 "미래로 한 시간 단위 떨어진 사건" 설명은 쓰지 않습니다.</span> → <a href="https://adminmrobo.github.io/minkowski_space_lab/">민코프스키 공간 해설</a></li>
+    <li><b>클라인의 통합</b>: 클라인은 유클리드·구면·쌍곡 기하가 모두 사영 기하의 특별한 경우임을 보였습니다. 그래서 세 기하는 서로 모순 없이 함께 설 수 있습니다(단계 ①의 "상대적 일관성").</li></ul></div>
+  <div class="assume"><b>이 단계의 가정</b> 실제 임베딩은 학습으로 자리를 정합니다. 여기서는 규칙(같은 각도로 나누고, 단계마다 같은 거리만큼 바깥으로)으로 놓은 설명용 배치입니다.</div>
+  <div class="quiz" data-quiz="s7"></div>
+</div></section>
+
+<!-- 대결 -->
+<section class="sec" id="duel" aria-labelledby="h-duel"><div class="wrap">
+  <h2 id="h-duel">대결 — 중계 지점은 위도·경도 평균이면 충분할까?</h2>
+  <div data-dlg="duel0"></div>
+  <div class="duel">
+    <div class="side l"><div class="head"><img id="d-fly" data-mood="fly_e07" alt="" aria-hidden="true"><div><b style="color:var(--c-fly)">초파리 연구원</b><br><span class="muted">지구는 굽었으니 평균도 지구 위에서 내야 한다. 섬 배치에 따라 좌표 평균은 엉뚱한 곳에 생긴다.</span></div></div></div>
+    <div class="vs">VS</div>
+    <div class="side r"><div class="head"><img id="d-robo" data-mood="robo_e16" alt="" aria-hidden="true"><div><b style="color:var(--c-robo)">주판봇</b><br><span class="muted">위도·경도 평균은 계산이 1초. 조금 덜 정확해도 충분하다.</span></div></div></div>
+  </div>
+  <div class="panel">
+    <div class="ctrl"><div class="group"><span class="glabel">먼저 맞혀 보기</span><button class="bt" data-pred="fly" type="button" aria-pressed="false">초파리가 이길 것 같다</button><button class="bt" data-pred="robo" type="button" aria-pressed="false">주판봇이 이길 것 같다</button></div>
+      <div class="group"><button class="bt primary" data-go type="button">결과 보기</button><button class="bt" data-close type="button" hidden>다시 닫기</button></div></div>
+    <p class="muted" style="font-size:13.5px">판정 기준: 두 가지 섬 배치(① 이 페이지의 세 섬, ② 남태평양 날짜변경선 근처의 예시 섬 세 곳)에서 위도·경도 평균의 비용이 지구 위 평균보다 10% 넘게 크면 "충분하지 않다"로 봅니다.</p>
+    <div class="duel-res" hidden>
+      <div class="tblwrap"><table class="cmp steptbl"><thead><tr><th>섬 배치</th><th>위도·경도 평균 (비용)</th><th>지구 위 평균 (비용)</th><th>좌표 평균의 손해</th></tr></thead><tbody id="d-tbl"></tbody></table></div>
+      <div class="resbars"><div class="resbar"><span style="color:var(--c-fly)">초파리 · "지구 위에서 평균"</span><div class="bar"><i id="d-bf" style="background:var(--c-fly)"></i></div><b id="d-vf">—</b></div>
+        <div class="resbar"><span style="color:var(--c-robo)">주판봇 · "좌표 평균이면 충분"</span><div class="bar"><i id="d-br" style="background:var(--c-robo)"></i></div><b id="d-vr">—</b></div></div>
+      <div id="d-say"></div>
+      <div class="score"><span id="d-score"></span><span id="d-pred"></span></div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="duel"></div>
+</div></section>
+
+<!-- 실전 연습장 안내 -->
+<section class="sec" id="practice" aria-labelledby="h-prac"><div class="wrap">
+  <h2 id="h-prac">마지막 장 · 실전 연습장 — 구조 지휘실</h2>
+  <div data-dlg="prac"></div>
+  <div class="next"><a href="practice/#route"><b>장면 1 · 항로</b><br>해도 직선과 대원이 가장 크게 다른 곳 찾기</a><a href="practice/#search"><b>장면 2 · 수색 원</b><br>곡률과 반지름으로 순찰 거리 계획</a><a href="practice/#relay"><b>장면 3 · 중계 지점</b><br>보폭과 섬 배치를 바꿔 평균 찾기</a></div>
+</div></section>
+
+<!-- 정리 -->
+<section class="sec" id="sum" aria-labelledby="h-sum"><div class="wrap">
+  <h2 id="h-sum">정리 — 굽은 공간의 기하가 AI에 주는 것</h2>
+  <div class="biz"><b>팀장용 3문장 — 위치·임베딩 데이터 보고를 받을 때</b>① 무엇을 물을까: "이 거리와 평균은 어떤 공간에서 계산했나요? 평면을 가정했나요?" ② 위험 신호: 위도·경도나 정규화된 벡터를 그냥 평균 낸 결과, 넓은 지역을 평면 공식으로 잰 거리, 계층 데이터를 저차원 평면에 억지로 넣고 "잘 안 맞는다"는 보고. ③ 무엇을 요구할까: 평면 계산과 굽은 공간 계산을 나란히 놓은 비교표 하나.</div>
+  <div class="tblwrap"><table class="cmp"><thead><tr><th>단계</th><th>구조 작전에서</th><th>인공지능에서 얻는 이점</th></tr></thead><tbody>
+    <tr><td>① 대원</td><td>해도 직선보다 짧은 길</td><td>코사인 유사도 = 공 위 거리. 길이를 지우고 뜻(방향)만 비교</td></tr>
+    <tr><td>② 구면 코사인 법칙</td><td>위도·경도로 거리 계산</td><td>경로·물류·위치 AI의 기본 계산(하버사인)</td></tr>
+    <tr><td>③ 넘친 각</td><td>수색 구역 넓이</td><td>언제 평면 근사가 괜찮은지 판단하는 기준</td></tr>
+    <tr><td>④ 곡률</td><td>수색 원 둘레</td><td>데이터 모양에 맞는 공간(공·평면·말안장) 고르기</td></tr>
+    <tr><td>⑤ 로그·지수 사상</td><td>방향·거리로 길 알려 주기</td><td>굽은 데이터를 접평면에 펴서 보통 신경망 계산을 쓰고 되돌림</td></tr>
+    <tr><td>⑥ 리만 경사하강</td><td>중계 비행선 자리</td><td>조건(직교·길이 1·SPD)을 지키는 최적화, 굽은 공간의 평균</td></tr>
+    <tr><td>⑦ 쌍곡 공간</td><td>연락망 그리기</td><td>계층 데이터를 적은 차원으로 표현(푸앵카레 임베딩)</td></tr>
+  </tbody></table></div>
+  <h3>AI에게 맡길 일 · 사람이 확인할 일</h3>
+  <div class="ai2">
+    <div class="ok"><b>AI·프로그램에 맡기면 좋은 일</b>수백만 쌍의 대원 거리 계산, 지구 위 평균 같은 반복 계산(18걸음을 1초 안에), 넓은 범위의 수색 구역 넓이, 수천 차원 임베딩의 곡률 추정과 학습.</div>
+    <div class="ck"><b>사람이 꼭 확인할 일</b>① 이 계산은 평면을 가정했나? ② 결과 숫자가 상식과 맞나(지구 둘레 절반 20,015 km보다 긴 거리, 땅속에 생긴 평균, 날짜변경선 건너편으로 튄 평균)? ③ 기준(거리 제곱 합인지, 가장 먼 곳인지)이 목적과 맞나?</div>
+  </div>
+  <h3>용어 대응 카드</h3>
+  <div class="gloss">
+    <div><b>대원</b> = 지구 중심을 지나는 평면으로 자른 가장 큰 원. 그 호가 최단 길(측지선).</div>
+    <div><b>항정선</b> = 해도 위 직선. 방위가 일정하지만 최단은 아니다.</div>
+    <div><b>넘친 각(구면 과잉)</b> = 각의 합 − 180°. 공 위 삼각형 넓이 ÷ R².</div>
+    <div><b>곡률 K</b> = 굽은 정도와 방향. 표면 안에서 잴 수 있다(내재).</div>
+    <div><b>접평면 T<sub>p</sub>M</b> = 한 점에 댄 평평한 판. 그 위의 화살표가 방향·거리.</div>
+    <div><b>로그·지수 사상</b> = 점 ↔ 화살표로 바꾸는 짝.</div>
+    <div><b>리만 경사하강</b> = 화살표를 평균 내 굽은 공간 위로 걷는 최적화.</div>
+    <div><b>푸앵카레 원판</b> = 쌍곡 공간을 원판 하나에 그린 지도. 가장자리가 무한히 멀다.</div>
+  </div>
+  <h3>비유의 한계</h3>
+  <ul>
+    <li>지구를 완전한 공으로 봤습니다. 정밀한 항법은 타원체(WGS84) 위에서 계산하며, 이 페이지의 거리와 최대 0.5% 안팎 다릅니다.</li>
+    <li>인공지능의 데이터 공간은 수백~수천 차원이고, 곡률도 자리마다 다를 수 있습니다. 지구본은 그 생각을 보여 주는 가장 작은 예입니다.</li>
+    <li>"굽은 공간을 쓰면 언제나 더 좋다"는 아닙니다. 굽은 공간 계산은 더 복잡하고, 데이터가 실제로 그 모양일 때 이점이 큽니다. 원자료 19장의 "늘 실패 지점을 피한다"는 표현 대신, 이 페이지에서는 "제약이 강한 문제에서 도움이 된다는 보고가 있다"로 적습니다.</li>
+  </ul>
+  <div class="next"><a href="https://adminmrobo.github.io/euclidean_space_lab/"><b>유클리드 공간 해설</b><br>평평한 공간의 거리와 각</a><a href="https://adminmrobo.github.io/minkowski_space_lab/"><b>민코프스키 공간 해설</b><br>로런츠 모형의 바탕</a><a href="https://adminmrobo.github.io/covariant_chase_lab/"><b>공변미분 — 추적 대작전</b><br>평행 이동과 접속</a><a href="https://adminmrobo.github.io/optimization_3d_map/"><b>좌표축 위의 그릇</b><br>평평한 공간의 경사하강</a></div>
+</div></section>
+
+<section class="sec" id="outro" aria-labelledby="h-outro"><div class="wrap">
+  <h2 id="h-outro">아웃트로 — 구조 완료, 그리고 지구본 앞의 한마디</h2>
+  <div data-dlg="outro"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3>출처</h3>
+  <table><thead><tr><th>#</th><th>자료</th><th>이 페이지에서 쓴 곳</th></tr></thead><tbody>
+    <tr><td>[1]</td><td>제작자 미확인, 인포그래픽 20장 「The Geometry of Curved Spaces — An Unbroken Thread: From Ancient Cartography to Artificial Intelligence」 (사용자 제공 이미지, 2026-12-03 확인. 원 게시처·게시일 미확인)</td><td>단계 순서와 주제(역사의 흐름·계산의 흐름). 그림·예시·수치는 새로 만듦. 원자료와 다르게 쓴 곳은 아래 목록</td></tr>
+    <tr><td>[2]</td><td>CIA World Factbook — Bouvet Island, Clipperton Island (좌표); Heard Island and McDonald Islands (좌표 범위). 2026-12-03 확인</td><td>세 섬의 좌표와 무인도 여부</td></tr>
+    <tr><td>[3]</td><td>NOAA SARSAT, 「Cospas-Sarsat System Overview」 (https://www.sarsat.noaa.gov/), 2026-12-03 확인</td><td>단계 ② 실제 조난 신호의 위치 계산 체계</td></tr>
+    <tr><td>[4]</td><td>Gauss, C. F. (1827). Disquisitiones generales circa superficies curvas</td><td>단계 ④ 놀라운 정리</td></tr>
+    <tr><td>[5]</td><td>Riemann, B. (1854/1868). Über die Hypothesen, welche der Geometrie zu Grunde liegen</td><td>단계 ④ 다양체</td></tr>
+    <tr><td>[6]</td><td>Beltrami, E. (1868). Saggio di interpretazione della geometria non-euclidea</td><td>단계 ① 일관성은 모형이 보였다는 정정</td></tr>
+    <tr><td>[7]</td><td>Absil, P.-A., Mahony, R., &amp; Sepulchre, R. (2008). Optimization Algorithms on Matrix Manifolds. Princeton University Press</td><td>단계 ⑥ 반복 고리·리트랙션·벡터 수송</td></tr>
+    <tr><td>[8]</td><td>Nickel, M., &amp; Kiela, D. (2017). Poincaré Embeddings for Learning Hierarchical Representations. NeurIPS 2017. arXiv:1705.08039</td><td>단계 ⑦ 푸앵카레 임베딩</td></tr>
+    <tr><td>[9]</td><td>Ganea, O., Bécigneul, G., &amp; Hofmann, T. (2018). Hyperbolic Neural Networks. NeurIPS 2018. arXiv:1805.09112</td><td>단계 ⑤·⑦ 로그·지수 사상으로 펴서 계산하기</td></tr>
+    <tr><td>[10]</td><td>Gu, A., Sala, F., Gunel, B., &amp; Ré, C. (2019). Learning Mixed-Curvature Representations in Product Spaces. ICLR 2019</td><td>단계 ③·④ 데이터에 맞는 곡률 고르기</td></tr>
+    <tr><td>[11]</td><td>Barachant, A., Bonnet, S., Congedo, M., &amp; Jutten, C. (2012). Multiclass Brain–Computer Interface Classification by Riemannian Geometry. IEEE Transactions on Biomedical Engineering, 59(4), 920–928</td><td>단계 ⑥ SPD 행렬 위 평균으로 뇌파 분류</td></tr>
+    <tr><td>[12]</td><td>안상선, 「유클리드 공간 해설」·「민코프스키 공간 해설」·「주판봇의 초파리 추적 대작전」·「좌표축 위의 그릇」 (2026)</td><td>앞뒤 편 연결, 공용 디자인·모듈</td></tr>
+  </tbody></table>
+  <h3>원자료와 다르게 쓴 곳</h3>
+  <ul><li>2장 "증명 실패가 일관성을 증명" → 모형(벨트라미 등)이 상대적 일관성을 보임 (단계 ①)</li><li>3장 "프톨레마이오스가 대원 항로를 그림" → 위도·경도 목록과 투영법 (단계 ②)</li><li>6장 "유럽 측지 측량" → 하노버 왕국 측량 (단계 ④)</li><li>8장 푸앵카레 공 정의의 깨진 기호 → ‖x‖ &lt; 1/√|K|, 로런츠 모형의 "미래 한 시간 단위" 설명 → 쌍곡면 위쪽 한 장 (단계 ⑦)</li><li>11장 접속 공식의 겹친 빼기 기호, 13장 리치 텐서 표기 → 본문에 옮기지 않음</li><li>14장 리만 기울기 = 수직 투영 → 둘레 공간의 계량을 물려받은 경우라는 조건 추가 (단계 ⑥)</li><li>19장 출처 미상 성능 그래프 → 옮기지 않음, "늘 실패 지점을 피한다" → "도움이 된다는 보고가 있다" (정리)</li></ul>
+  <h3>예시값·설명용 모형인 것</h3>
+  <ul><li>조난 이야기, 중계 비행선, 연락망 배치(단계마다 쌍곡 거리 1.5)</li><li>지구 = 반지름 6,371 km 공, 섬 좌표 소수 둘째 자리, 날짜변경선 근처 섬 세 곳(남위 17° 동경 178°, 남위 14° 서경 172°, 남위 21° 서경 175°)</li><li>비용 = 거리(천 km) 제곱의 합, 보폭과 걸음 수</li></ul>
+  <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 미공개 X1·X2·X3의 이름과 모습은 정식 공개 전 실루엣입니다.</p>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo</p>
+</div></footer>
+
+<script>
+/*@@SPRITES@@*/
+/*@@CURVE@@*/
+/*@@COMMON@@*/
+/*@@PAGE@@*/
+</script>
+</body>
+</html>

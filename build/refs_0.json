@@ -1,0 +1,433 @@
+[
+ {
+  "id": "curved_spaces_infographic",
+  "type": "graphic",
+  "title": "The Geometry of Curved Spaces — An Unbroken Thread: From Ancient Cartography to Artificial Intelligence",
+  "author": [
+   {
+    "literal": "제작자 미확인"
+   }
+  ],
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/curved_spaces_infographic",
+   "role": "background",
+   "supports": [
+    "lab:concept/great-circle",
+    "lab:concept/gaussian-curvature",
+    "lab:method/riemannian-gradient-descent",
+    "lab:method/poincare-embedding"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "url": false
+   },
+   "checkedBy": "사용자 제공 인포그래픽 20장에서 옮김. 원 게시처·게시일은 받지 못함",
+   "note": "순서와 주제만 참고. 원자료 오류 7곳은 페이지 바닥글에 정정 표기"
+  }
+ },
+ {
+  "id": "cia_factbook_islands",
+  "type": "webpage",
+  "title": "The World Factbook — Bouvet Island; Clipperton Island; Heard Island and McDonald Islands",
+  "author": [
+   {
+    "literal": "Central Intelligence Agency"
+   }
+  ],
+  "URL": "https://www.cia.gov/the-world-factbook/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/cia_factbook_islands",
+   "role": "source",
+   "supports": [
+    "lab:simulation/rescue-route"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "url": true
+   },
+   "checkedBy": "좌표·무인도 여부 확인 (2026-12-03)"
+  }
+ },
+ {
+  "id": "noaa_sarsat",
+  "type": "webpage",
+  "title": "Cospas-Sarsat System Overview",
+  "author": [
+   {
+    "literal": "NOAA SARSAT"
+   }
+  ],
+  "URL": "https://www.sarsat.noaa.gov/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/noaa_sarsat",
+   "role": "source",
+   "supports": [
+    "lab:method/spherical-law-of-cosines"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "url": true
+   },
+   "checkedBy": "웹 페이지 확인 (2026-12-03)"
+  }
+ },
+ {
+  "id": "gauss1827",
+  "type": "book",
+  "title": "Disquisitiones generales circa superficies curvas",
+  "author": [
+   {
+    "family": "Gauss",
+    "given": "Carl Friedrich"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1827
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gauss1827",
+   "role": "source",
+   "supports": [
+    "lab:concept/theorema-egregium"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "riemann1854",
+  "type": "article",
+  "title": "Über die Hypothesen, welche der Geometrie zu Grunde liegen",
+  "author": [
+   {
+    "family": "Riemann",
+    "given": "Bernhard"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1868
+    ]
+   ]
+  },
+  "container-title": "Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen",
+  "volume": "13",
+  "lab": {
+   "work": "lab:work/riemann1854",
+   "role": "source",
+   "supports": [
+    "lab:concept/gaussian-curvature"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "1854년 강연, 1868년 출판"
+  }
+ },
+ {
+  "id": "beltrami1868",
+  "type": "article-journal",
+  "title": "Saggio di interpretazione della geometria non-euclidea",
+  "author": [
+   {
+    "family": "Beltrami",
+    "given": "Eugenio"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1868
+    ]
+   ]
+  },
+  "container-title": "Giornale di Matematiche",
+  "volume": "6",
+  "lab": {
+   "work": "lab:work/beltrami1868",
+   "role": "source",
+   "supports": [
+    "lab:concept/parallel-postulate"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "absil2008",
+  "type": "book",
+  "title": "Optimization Algorithms on Matrix Manifolds",
+  "author": [
+   {
+    "family": "Absil",
+    "given": "P.-A."
+   },
+   {
+    "family": "Mahony",
+    "given": "Robert"
+   },
+   {
+    "family": "Sepulchre",
+    "given": "Rodolphe"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "publisher": "Princeton University Press",
+  "lab": {
+   "work": "lab:work/absil2008",
+   "role": "source",
+   "supports": [
+    "lab:method/riemannian-gradient-descent",
+    "lab:concept/matrix-manifolds"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "nickel2017poincare",
+  "type": "paper-conference",
+  "title": "Poincaré Embeddings for Learning Hierarchical Representations",
+  "author": [
+   {
+    "family": "Nickel",
+    "given": "Maximilian"
+   },
+   {
+    "family": "Kiela",
+    "given": "Douwe"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Advances in Neural Information Processing Systems 30",
+  "URL": "https://arxiv.org/abs/1705.08039",
+  "lab": {
+   "work": "lab:work/nickel2017poincare",
+   "role": "source",
+   "supports": [
+    "lab:method/poincare-embedding"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": true
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "ganea2018hnn",
+  "type": "paper-conference",
+  "title": "Hyperbolic Neural Networks",
+  "author": [
+   {
+    "family": "Ganea",
+    "given": "Octavian"
+   },
+   {
+    "family": "Bécigneul",
+    "given": "Gary"
+   },
+   {
+    "family": "Hofmann",
+    "given": "Thomas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "container-title": "Advances in Neural Information Processing Systems 31",
+  "URL": "https://arxiv.org/abs/1805.09112",
+  "lab": {
+   "work": "lab:work/ganea2018hnn",
+   "role": "source",
+   "supports": [
+    "lab:method/log-exp-map"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": true
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "gu2019mixed",
+  "type": "paper-conference",
+  "title": "Learning Mixed-Curvature Representations in Product Spaces",
+  "author": [
+   {
+    "family": "Gu",
+    "given": "Albert"
+   },
+   {
+    "family": "Sala",
+    "given": "Frederic"
+   },
+   {
+    "family": "Gunel",
+    "given": "Beliz"
+   },
+   {
+    "family": "Ré",
+    "given": "Christopher"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "International Conference on Learning Representations (ICLR)",
+  "lab": {
+   "work": "lab:work/gu2019mixed",
+   "role": "source",
+   "supports": [
+    "lab:concept/gaussian-curvature"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ },
+ {
+  "id": "barachant2012",
+  "type": "article-journal",
+  "title": "Multiclass Brain–Computer Interface Classification by Riemannian Geometry",
+  "author": [
+   {
+    "family": "Barachant",
+    "given": "Alexandre"
+   },
+   {
+    "family": "Bonnet",
+    "given": "Stéphane"
+   },
+   {
+    "family": "Congedo",
+    "given": "Marco"
+   },
+   {
+    "family": "Jutten",
+    "given": "Christian"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Biomedical Engineering",
+  "volume": "59",
+  "issue": "4",
+  "page": "920-928",
+  "lab": {
+   "work": "lab:work/barachant2012",
+   "role": "source",
+   "supports": [
+    "lab:concept/matrix-manifolds"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "서지 정보 확인"
+  }
+ }
+]

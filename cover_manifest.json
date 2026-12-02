@@ -1,0 +1,35 @@
+{
+  "series_ko": "굽은 공간 연구실",
+  "title_ko": "굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호",
+  "site_title": "굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리",
+  "site_url": "https://adminmrobo.github.io/curved_space_lab/",
+  "updated": "2026-12-03",
+  "skill": "ai-lab-explainer-plain 1.6",
+  "covers": [
+    {
+      "page": "index.html",
+      "id": "cover_01",
+      "status": "placeholder",
+      "method": "대체 표지 — build/page.js가 SVG 격자(160×90)로 그린 픽셀 지구본 + 캐릭터 팩 그림 9장",
+      "files": ["img/og_cover.png"],
+      "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"],
+      "robot": "jupanbot-v2",
+      "prompt_for_regeneration": "COVER_PROMPTS_curved_space_lab.md#1-표지-cover_01-169"
+    },
+    {
+      "page": "practice/index.html",
+      "id": "cover_practice",
+      "status": "none",
+      "method": "도구 페이지(실전 연습장) — 표지 없음, og는 본문 표지 재사용",
+      "files": [],
+      "source_of": "cover_01"
+    }
+  ],
+  "ontology": {
+    "pages": [
+      { "path": "index.html", "kg": true, "export": true }
+    ]
+  },
+  "languages": ["ko"],
+  "i18n": { "langs": ["ko"], "pages": ["index.html", "practice/index.html"] }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실전 연습장 — 구조 지휘실 · 굽은 지구 구조 작전</title>
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="굽은 지구 구조 작전의 마지막 장. 항로·수색 원·중계 지점 세 장면에서 조건을 바꾸고 미션 9개를 풀며 대원·곡률·지구 위 평균을 직접 운영해 봅니다.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="실전 연습장 — 구조 지휘실 · 굽은 지구 구조 작전">
+<meta property="og:description" content="항로·수색 원·중계 지점, 세 장면 미션 9개. 글 · 안상선">
+<meta property="og:url" content="https://adminmrobo.github.io/curved_space_lab/practice/">
+<meta property="og:image" content="https://adminmrobo.github.io/curved_space_lab/img/og_cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<!--@@CSS@@-->
+<style>
+:root{--i1:#c42a6e;--i2:#5a5a6e;--i3:#93651a;--gc:#13649a;--rl:#c93030}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.cv{display:block;width:100%;height:300px;border:1px solid var(--rule);border-radius:8px;background:#fff;touch-action:none}
+.cvcap{font-size:13px;color:var(--muted);margin:4px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.situ{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--terrain);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:15px}
+.situ b{color:var(--terrain)}
+.ctl2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.ctl2>div{border-radius:10px;padding:10px 14px;font-size:14.5px}
+.ctl2 .env{background:var(--gfp-soft);border:1px solid #bfe0cb}.ctl2 .env>b{color:var(--gfp)}
+.ctl2 .me{background:var(--info-soft);border:1px solid #c3d3f1}.ctl2 .me>b{color:var(--info)}
+.ctl2 .group{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.ctl2 input[type=range]{flex:1;min-width:120px}
+@media(max-width:760px){.ctl2{grid-template-columns:1fr}}
+.card4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.card4>div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}
+.card4 span{display:block;font-size:12.5px;color:var(--muted)}
+.card4 b{font-size:19px;font-variant-numeric:tabular-nums}
+.card4 .good b{color:var(--gfp)}.card4 .bad b{color:var(--eye)}
+@media(max-width:860px){.card4{grid-template-columns:1fr 1fr}}
+.mis{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.mis li{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.mis li .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;font-weight:700;color:var(--muted)}
+.mis li.pass{border-color:var(--gfp);background:var(--gfp-soft)}
+.mis li.pass .ck{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.mis li small{display:block;color:var(--muted);font-size:13px}
+.say6 .say{max-width:none;margin:6px 0}
+.backlinks{font-size:14px;color:var(--muted);margin:8px 0 0}
+.wrapup{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--terrain);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:15px}
+.wrapup b:first-child{color:var(--terrain)}
+.scene[hidden]{display:none}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+</head>
+<body>
+<nav class="top" aria-label="바로가기"><div class="row">
+  <a class="logo" href="../">굽은 지구 <i>구조 작전</i></a>
+  <div class="links"><a href="../#s1">① 항로</a><a href="../#s4">④ 곡률</a><a href="../#s6">⑥ 중계 지점</a><a href="#route">장면 1</a><a href="#search">장면 2</a><a href="#relay">장면 3</a><a href="#close">마무리</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">굽은 공간 연구실 · 굽은 지구 구조 작전 · 마지막 장</div>
+  <h1>실전 연습장 — 구조 지휘실</h1>
+  <p class="lead">이번에는 여러분이 구조 지휘관입니다. 세 장면에서 <b style="color:var(--gfp)">초록 상자(환경 조건)</b>를 바꾸고 <b style="color:var(--info)">파란 상자(내 결정)</b>를 정하면, 성적표와 그래프와 구조대의 말이 바로 바뀝니다. 장면마다 미션이 세 개 있고, 직접 조작해야 통과 표시가 켜집니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0 · <a href="../">본문으로 돌아가기</a></p>
+</div></header>
+
+<main><section class="sec" id="cmd"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="장면 고르기"></div>
+
+  <!-- 장면 1: 항로 -->
+  <div class="scene" id="sc-route">
+    <h2 id="route">장면 1 · 항로 — 해도 직선이냐, 대원이냐 <span class="sub">X1 담당</span></h2>
+    <div class="situ"><b>상황</b> 구조선 한 척이 출발지에서 목적지로 갑니다. 속력은 20노트(시속 37 km). 항로를 해도 직선(방위 일정)으로 잡을지, 대원(최단)으로 잡을지 정하세요. 출발지와 목적지를 바꿔 두 길의 차이가 어디서 커지는지 찾아봅니다.</div>
+    <div class="ctl2">
+      <div class="env"><b>환경 조건 — 출발지·목적지</b>
+        <div class="group"><span class="glabel">빠른 선택</span><span id="r-pre"></span></div>
+        <div class="group"><label class="glabel" for="r-la1">출발 위도</label><input type="range" id="r-la1" min="-80" max="80" step="1" value="38"><span class="val" id="r-vla1"></span></div>
+        <div class="group"><label class="glabel" for="r-lo1">출발 경도</label><input type="range" id="r-lo1" min="-180" max="180" step="1" value="127"><span class="val" id="r-vlo1"></span></div>
+        <div class="group"><label class="glabel" for="r-la2">도착 위도</label><input type="range" id="r-la2" min="-80" max="80" step="1" value="10"><span class="val" id="r-vla2"></span></div>
+        <div class="group"><label class="glabel" for="r-lo2">도착 경도</label><input type="range" id="r-lo2" min="-180" max="180" step="1" value="-109"><span class="val" id="r-vlo2"></span></div></div>
+      <div class="me"><b>내 결정 — 어느 길로 보낼까</b><div class="group"><span id="r-choice"></span></div>
+        <p class="muted" style="font-size:13.5px;margin:6px 0 0">실제 항해는 땅·얼음·날씨도 따지지만, 이 장면에서는 바다만 있다고 봅니다.</p></div>
+    </div>
+    <div class="card4" id="r-card"></div>
+    <div class="two"><div><canvas class="cv" id="r-cv1" aria-label="메르카토르 해도 위 두 길"></canvas><p class="cvcap">구조 그림 — 해도. <span style="color:var(--gc)">━ 대원</span> · <span style="color:var(--rl)">┅ 해도 직선</span></p></div>
+      <div><canvas class="cv" id="r-cv2" aria-label="출발지 위도에 따른 두 길의 차이"></canvas><p class="cvcap">결정별 성과 — 출발 위도만 바꿀 때 해도 직선이 더 긴 정도(%). ● = 지금</p></div></div>
+    <div class="say6" id="r-say"></div>
+    <ol class="mis" id="r-mis"></ol>
+    <p class="backlinks">배운 곳 다시 보기 · 대원과 항정선 → <a href="../#s1">단계 ①</a> · 위도·경도로 거리 → <a href="../#s2">단계 ②</a></p>
+  </div>
+
+  <!-- 장면 2: 수색 원 -->
+  <div class="scene" id="sc-search" hidden>
+    <h2 id="search">장면 2 · 수색 원 — 굽은 땅의 순찰 계획 <span class="sub">X3 담당</span></h2>
+    <div class="situ"><b>상황</b> 헬기가 본부를 중심으로 반지름 r의 원을 그리며 순찰합니다(시속 250 km). 땅이 공처럼 굽었는지, 평평한지, 말안장처럼 굽었는지에 따라 같은 반지름이라도 순찰 거리와 넓이가 달라집니다. 연료를 몇 시간어치 실을지 정해 보세요.</div>
+    <div class="ctl2">
+      <div class="env"><b>환경 조건 — 땅의 굽음</b>
+        <div class="group"><span class="glabel">곡률</span><span id="s-kind"></span></div>
+        <div class="group"><label class="glabel" for="s-R">곡률 반지름</label><input type="range" id="s-R" min="2000" max="20000" step="500" value="6371"><span class="val" id="s-vR"></span></div></div>
+      <div class="me"><b>내 결정 — 수색 반지름</b>
+        <div class="group"><label class="glabel" for="s-r">수색 반지름 r</label><input type="range" id="s-r" min="50" max="6000" step="50" value="1000"><span class="val" id="s-vr"></span></div>
+        <p class="muted" style="font-size:13.5px;margin:6px 0 0">공에서는 반지름이 곡률 반지름 × 3.14(지구 반대편)를 넘을 수 없습니다.</p></div>
+    </div>
+    <div class="card4" id="s-card"></div>
+    <div class="two"><div><canvas class="cv" id="s-cv1" aria-label="반지름에 따른 둘레 세 곡선"></canvas><p class="cvcap">구조 그림 — 둘레 ÷ 2πr (1 = 평면과 같음)</p></div>
+      <div><canvas class="cv" id="s-cv2" aria-label="반지름에 따른 순찰 시간"></canvas><p class="cvcap">결정별 성과 — 반지름에 따른 순찰 시간(지금 곡률). ● = 내 결정</p></div></div>
+    <div class="say6" id="s-say"></div>
+    <ol class="mis" id="s-mis"></ol>
+    <p class="backlinks">배운 곳 다시 보기 · 원 둘레로 곡률 재기 → <a href="../#s4">단계 ④</a> · 넘친 각과 넓이 → <a href="../#s3">단계 ③</a></p>
+  </div>
+
+  <!-- 장면 3: 중계 지점 -->
+  <div class="scene" id="sc-relay" hidden>
+    <h2 id="relay">장면 3 · 중계 지점 — 지구 위 평균을 직접 찾기 <span class="sub">X3 · 주판봇</span></h2>
+    <div class="situ"><b>상황</b> 섬 세 곳의 구조 무전을 이어 줄 중계 비행선 한 대를 띄웁니다. 섬 배치를 바꾸고, 지구 위 경사하강의 보폭과 출발점을 정해 비행선 자리를 찾으세요. 위도·경도 평균과 얼마나 다른지도 비교합니다.</div>
+    <div class="ctl2">
+      <div class="env"><b>환경 조건 — 섬 배치</b>
+        <div class="group"><span class="glabel">배치</span><span id="k-set"></span></div>
+        <div class="group"><label class="glabel" for="k-lon">셋째 섬 경도 옮기기</label><input type="range" id="k-lon" min="-180" max="180" step="any" value="73.51"><span class="val" id="k-vlon"></span></div></div>
+      <div class="me"><b>내 결정 — 보폭과 출발점</b>
+        <div class="group"><label class="glabel" for="k-eta">보폭 η</label><input type="range" id="k-eta" min="0.1" max="2.5" step="0.1" value="1"><span class="val" id="k-veta"></span></div>
+        <div class="group"><span class="glabel">출발점</span><span id="k-start"></span></div></div>
+    </div>
+    <div class="card4" id="k-card"></div>
+    <div class="two"><div><canvas class="cv" id="k-cv1" aria-label="지구본 위 비행선 발자국"></canvas><p class="cvcap">구조 그림 — 지구본(끌어서 돌리기). <span style="color:var(--gc)">● 비행선</span> · <span style="color:var(--rl)">■ 위도·경도 평균</span></p></div>
+      <div><canvas class="cv" id="k-cv2" aria-label="걸음 수에 따른 비용"></canvas><p class="cvcap">결정별 성과 — 걸음마다 비용(거리 제곱 합)</p></div></div>
+    <div class="say6" id="k-say"></div>
+    <ol class="mis" id="k-mis"></ol>
+    <p class="backlinks">배운 곳 다시 보기 · 지구 위 경사하강 → <a href="../#s6">단계 ⑥</a> · 로그·지수 사상 → <a href="../#s5">단계 ⑤</a> · 좌표 평균 대결 → <a href="../#duel">대결</a></p>
+  </div>
+
+  <div class="aibox"><div class="aihead"><span class="aitag">AI 판단 코너</span>"한 번 맞았으니 언제나 맞다"는 결론</div>
+    <p>장면마다 주판봇은 한 가지 설정에서 나온 결과로 곧바로 결론을 냅니다. 확인 질문은 이것입니다. ① 출발지·곡률·섬 배치를 바꿔도 같은 결론인가? ② 그 계산은 평평한 공간을 가정하지 않았나? 둘 중 하나라도 "아니오"면, 그 결론은 이 설정 하나에만 맞는 것입니다.</p></div>
+  <div class="wrapup" id="close"><b>세 장면이 함께 묻는 질문</b> 길이·넓이·평균 같은 익숙한 계산은 모두 "평평하다"는 약속 위에 서 있습니다. 공간이 굽으면 그 약속을 고쳐 써야 하고, 굽음이 클수록(먼 거리, 큰 원, 흩어진 점) 고치지 않았을 때의 손해가 커집니다. 인공지능이 다루는 임베딩·행렬·계층 데이터도 마찬가지입니다. 계산은 AI에 맡기되, "이 데이터가 사는 공간은 어떤 모양인가"는 사람이 먼저 묻습니다.<br><span class="muted" style="font-size:13.5px">이 모형의 한계: 지구는 반지름 6,371 km 공, 바다는 장애물 없이 이어졌다고 봤습니다. 속력·시간·섬 배치는 교육용 예시이며, 실제 구조 작전·항법 권고가 아닙니다.</span></div>
+</div></section></main>
+
+<footer><div class="wrap">
+  <p>숫자는 build/curvemath.js로 계산한 교육용 예시이며, code/check_numbers.js로 검산합니다. 출처는 <a href="../#sum">본문 출처 표</a>를 따릅니다.</p>
+  <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p>
+  <p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo</p>
+</div></footer>
+
+<script>
+/*@@SPRITES@@*/
+/*@@CURVE@@*/
+/*@@COMMON@@*/
+/*@@PAGE@@*/
+</script>
+</body>
+</html>

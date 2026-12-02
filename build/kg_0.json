@@ -1,0 +1,696 @@
+{
+ "version": "1.3",
+ "page": "index",
+ "nodes": [
+  {
+   "id": "lab:concept/great-circle",
+   "type": "Concept",
+   "label": {
+    "ko": "대원 (공 위의 최단 길)",
+    "en": "Great circle"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지구 중심을 지나는 평면으로 자른 가장 큰 원. 그 호가 공 위의 최단 길(측지선)이다. 서울→클리퍼턴 12,115 km."
+   }
+  },
+  {
+   "id": "lab:concept/rhumb-line",
+   "type": "Concept",
+   "label": {
+    "ko": "항정선 (해도 위 직선)",
+    "en": "Rhumb line"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "메르카토르 해도 위 직선. 방위가 일정하지만 최단은 아니다. 서울→뉴욕에서 대원보다 24% 길다."
+   }
+  },
+  {
+   "id": "lab:concept/parallel-postulate",
+   "type": "Concept",
+   "label": {
+    "ko": "평행선 공준",
+    "en": "Parallel postulate"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "직선 밖 한 점을 지나 만나지 않는 직선은 하나뿐이라는 유클리드의 다섯째 약속. 공 위에서는 평행선이 없다."
+   }
+  },
+  {
+   "id": "lab:method/spherical-law-of-cosines",
+   "type": "Method",
+   "label": {
+    "ko": "구면 코사인 법칙 (항해 삼각형)",
+    "en": "Spherical law of cosines"
+   },
+   "page": "index",
+   "anchor": "#s2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "cos a = cos b cos c + sin b sin c cos A. 북극·두 지점의 삼각형으로 위도·경도에서 거리를 구한다."
+   }
+  },
+  {
+   "id": "lab:concept/spherical-excess",
+   "type": "Concept",
+   "label": {
+    "ko": "넘친 각 (구면 과잉)",
+    "en": "Spherical excess"
+   },
+   "page": "index",
+   "anchor": "#s3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "공 위 삼각형 각의 합 − 180°. 넓이 = 넘친 각(라디안) × R². 세 섬 삼각형은 59.9°."
+   }
+  },
+  {
+   "id": "lab:concept/gaussian-curvature",
+   "type": "Concept",
+   "label": {
+    "ko": "가우스 곡률",
+    "en": "Gaussian curvature"
+   },
+   "page": "index",
+   "anchor": "#s4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "굽은 정도와 방향. 공 K>0, 평면 0, 말안장 K<0. 원 둘레를 2πr과 비교해 표면 안에서 잰다."
+   }
+  },
+  {
+   "id": "lab:concept/theorema-egregium",
+   "type": "Concept",
+   "label": {
+    "ko": "놀라운 정리 (내재적 곡률)",
+    "en": "Theorema Egregium"
+   },
+   "page": "index",
+   "anchor": "#s4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "곡률은 표면 안의 길이 측정만으로 정해진다(가우스 1827)."
+   }
+  },
+  {
+   "id": "lab:concept/tangent-plane",
+   "type": "Concept",
+   "label": {
+    "ko": "접평면",
+    "en": "Tangent plane"
+   },
+   "page": "index",
+   "anchor": "#s5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "곡면의 한 점에 댄 평평한 판. 그 위의 화살표가 방향과 거리를 나타낸다."
+   }
+  },
+  {
+   "id": "lab:method/log-exp-map",
+   "type": "Method",
+   "label": {
+    "ko": "로그 사상·지수 사상",
+    "en": "Logarithmic and exponential maps"
+   },
+   "page": "index",
+   "anchor": "#s5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "점 ↔ 접평면 화살표를 서로 바꾸는 짝. 본부에서 펼친 지도(정거 방위 도법)가 로그 사상이다."
+   }
+  },
+  {
+   "id": "lab:concept/parallel-transport-holonomy",
+   "type": "Concept",
+   "label": {
+    "ko": "평행 이동과 한 바퀴 어긋남",
+    "en": "Parallel transport and holonomy"
+   },
+   "page": "index",
+   "anchor": "#s5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "화살표를 돌리지 않고 세 섬 둘레를 옮기면 59.9° 돌아온다. 넘친 각과 같다."
+   }
+  },
+  {
+   "id": "lab:method/riemannian-gradient-descent",
+   "type": "Method",
+   "label": {
+    "ko": "리만 경사하강",
+    "en": "Riemannian gradient descent"
+   },
+   "page": "index",
+   "anchor": "#s6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "로그 사상 화살표의 평균 방향으로 지수 사상(리트랙션)을 따라 걷는 최적화."
+   }
+  },
+  {
+   "id": "lab:concept/frechet-mean",
+   "type": "Concept",
+   "label": {
+    "ko": "지구 위 평균 (프레셰 평균)",
+    "en": "Fréchet (Karcher) mean"
+   },
+   "page": "index",
+   "anchor": "#s6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "거리 제곱 합이 가장 작은 곡면 위의 점. 세 섬은 남위 64.92°, 서경 61.74°, 비용 139.0."
+   }
+  },
+  {
+   "id": "lab:concept/matrix-manifolds",
+   "type": "Concept",
+   "label": {
+    "ko": "행렬 다양체 (슈티펠·그라스만·SPD)",
+    "en": "Matrix manifolds"
+   },
+   "page": "index",
+   "anchor": "#s6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "직교·길이·양의 정부호 조건을 만족하는 행렬들이 이루는 굽은 공간. 주성분 분석·뇌파 분류에 쓴다."
+   }
+  },
+  {
+   "id": "lab:concept/poincare-disk",
+   "type": "Concept",
+   "label": {
+    "ko": "푸앵카레 원판",
+    "en": "Poincaré disk"
+   },
+   "page": "index",
+   "anchor": "#s7",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "쌍곡 공간을 원판 하나에 그린 지도. 가장자리까지 거리가 끝이 없다."
+   }
+  },
+  {
+   "id": "lab:method/poincare-embedding",
+   "type": "Method",
+   "label": {
+    "ko": "푸앵카레 임베딩",
+    "en": "Poincaré embeddings"
+   },
+   "page": "index",
+   "anchor": "#s7",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "계층(나무) 데이터를 쌍곡 공간에 넣어 적은 차원으로 표현하는 방법(Nickel·Kiela 2017)."
+   }
+  },
+  {
+   "id": "lab:simulation/rescue-route",
+   "type": "Simulation",
+   "label": {
+    "ko": "항로 비교 (해도 직선 vs 대원)",
+    "en": "Route comparison"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "서울 본부에서 세 섬·뉴욕·정반대편까지 두 길을 비교하는 패널."
+   }
+  },
+  {
+   "id": "lab:simulation/relay-descent",
+   "type": "Simulation",
+   "label": {
+    "ko": "중계 비행선 경사하강",
+    "en": "Relay airship descent"
+   },
+   "page": "index",
+   "anchor": "#s6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "보폭을 바꿔 지구 위 평균을 찾는 패널. 보폭 1은 18걸음, 2.1은 수렴하지 않는다."
+   }
+  },
+  {
+   "id": "lab:simulation/practice-command-room",
+   "type": "Simulation",
+   "label": {
+    "ko": "실전 연습장 — 구조 지휘실",
+    "en": "Practice: rescue command room"
+   },
+   "page": "index",
+   "anchor": "#practice",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "항로·수색 원·중계 지점 세 장면, 미션 9개."
+   }
+  },
+  {
+   "id": "lab:limitation/flat-map-shortest",
+   "type": "Limitation",
+   "label": {
+    "ko": "해도 직선은 최단이 아니다",
+    "en": "A straight chart line is not the shortest"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "메르카토르 해도는 고위도를 늘려 그려 직선이 대원보다 길어진다."
+   }
+  },
+  {
+   "id": "lab:limitation/coordinate-mean",
+   "type": "Limitation",
+   "label": {
+    "ko": "좌표 평균의 함정",
+    "en": "Pitfall of coordinate averaging"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "위도·경도 평균은 날짜변경선 근처에서 지구 반대편으로 튈 수 있고, 3차원 평균은 땅속에 생긴다."
+   }
+  },
+  {
+   "id": "lab:limitation/sphere-approximation",
+   "type": "Limitation",
+   "label": {
+    "ko": "지구를 공으로 본 근사",
+    "en": "Spherical Earth approximation"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "실제 지구는 타원체라 거리에 최대 0.5% 안팎의 차이가 생긴다."
+   }
+  },
+  {
+   "id": "lab:question/coordinate-mean-enough",
+   "type": "Question",
+   "label": {
+    "ko": "중계 지점은 위도·경도 평균이면 충분할까?",
+    "en": "Is a lat-lon average good enough?"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "세 섬 배치에서 32%, 날짜변경선 배치에서 수백 배 손해로 '충분하지 않다'."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/parallel-postulate",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rhumb-line",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/great-circle",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rhumb-line",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/flat-map-shortest",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rescue-route",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/sphere-approximation",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/spherical-law-of-cosines",
+   "p": "lab:broader",
+   "o": "lab:topic/distance-angle",
+   "anchor": "#s2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/spherical-law-of-cosines",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/spherical-excess",
+   "anchor": "#s3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-excess",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/gaussian-curvature",
+   "anchor": "#s4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/gaussian-curvature",
+   "p": "lab:broader",
+   "o": "lab:topic/curvature",
+   "anchor": "#s4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/theorema-egregium",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/gaussian-curvature",
+   "anchor": "#s4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/tangent-plane",
+   "p": "lab:broader",
+   "o": "lab:topic/tangent-space",
+   "anchor": "#s5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/log-exp-map",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/tangent-plane",
+   "anchor": "#s5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/parallel-transport-holonomy",
+   "p": "lab:broader",
+   "o": "lab:topic/parallel-transport",
+   "anchor": "#s5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/parallel-transport-holonomy",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/spherical-excess",
+   "anchor": "#s5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/log-exp-map",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/riemannian-gradient-descent",
+   "anchor": "#s6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/riemannian-gradient-descent",
+   "p": "lab:broader",
+   "o": "lab:topic/gradient-descent",
+   "anchor": "#s6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/riemannian-gradient-descent",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/frechet-mean",
+   "anchor": "#s6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/frechet-mean",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/relay-descent",
+   "anchor": "#s6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/matrix-manifolds",
+   "p": "lab:broader",
+   "o": "lab:topic/manifold",
+   "anchor": "#s6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/poincare-disk",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#s7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/poincare-embedding",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/poincare-disk",
+   "anchor": "#s7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/poincare-embedding",
+   "p": "lab:broader",
+   "o": "lab:topic/word-embedding",
+   "anchor": "#s7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/coordinate-mean-enough",
+   "p": "lab:addressedBy",
+   "o": "lab:limitation/coordinate-mean",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/frechet-mean",
+   "p": "lab:contrastsWith",
+   "o": "lab:limitation/coordinate-mean",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/practice-command-room",
+   "p": "lab:raises",
+   "o": "lab:question/coordinate-mean-enough",
+   "anchor": "#practice",
+   "confidence": "high"
+  }
+ ]
+}

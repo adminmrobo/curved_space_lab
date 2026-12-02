@@ -1,0 +1,48 @@
+{
+ "title": "굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리",
+ "series": "굽은 공간 연구실",
+ "number": "1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author",
+   "affiliation": "(주)M-Robo"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-03",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/curved_space_lab/",
+ "about": [
+  "lab:concept/great-circle",
+  "lab:concept/gaussian-curvature",
+  "lab:method/riemannian-gradient-descent",
+  "lab:method/poincare-embedding"
+ ],
+ "basedOn": [
+  "curved_spaces_infographic",
+  "cia_factbook_islands",
+  "noaa_sarsat",
+  "gauss1827",
+  "riemann1854",
+  "beltrami1868",
+  "absil2008",
+  "nickel2017poincare",
+  "ganea2018hnn",
+  "gu2019mixed",
+  "barachant2012"
+ ],
+ "educationalLevel": "입문",
+ "learningResourceType": "interactive explainer",
+ "registry": "KG_00_registry 0.2",
+ "suggestedCitation": "안상선 (2026). 굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리. 굽은 공간 연구실 v1.0."
+}
