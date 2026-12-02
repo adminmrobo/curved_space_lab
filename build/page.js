@@ -274,6 +274,7 @@ U.Duel({el:'#duel',run:function(){return DL.map(function(d){var lm=C.llMean(d.P.
   reset:function(){U.setMood($('#d-fly'),'fly_e07');U.setMood($('#d-robo'),'robo_e16');}});
 
 /* ── 용어·퀴즈 ── */
+HL.mountAll();
 U.Gloss({
  '대원':['대원 (great circle)','기하','지구 중심을 지나는 평면으로 자른 가장 큰 원. 그 호가 공 위의 최단 길.'],
  '항정선':['항정선 (rhumb line)','항해','방위가 일정한 길. 메르카토르 해도 위의 직선. 최단 길은 아니다.'],

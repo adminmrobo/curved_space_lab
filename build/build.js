@@ -35,7 +35,7 @@ function attach(H,kg,refs,meta){
 const pages=[['p0.src.html','index.html','0','page.js'],['p1.src.html','practice/index.html','1','practice.js']];
 for(const [src,out,n,pj] of pages){if(!fs.existsSync(path.join(B,src)))continue;
   let H=rd(src).replace('<!--@@CSS@@-->','<style>\n'+css+'\n</style>')
-    .replace('/*@@SPRITES@@*/',()=>sprites).replace('/*@@CURVE@@*/',()=>curve).replace('/*@@COMMON@@*/',()=>common).replace('/*@@PAGE@@*/',()=>draw+'\n'+rd(pj));
+    .replace('/*@@SPRITES@@*/',()=>sprites).replace('/*@@CURVE@@*/',()=>curve).replace('/*@@COMMON@@*/',()=>common).replace('/*@@PAGE@@*/',()=>draw+'\n'+(pj==='page.js'?rd('lab3d.js')+'\n':'')+rd(pj));
   const kf=path.join(B,'kg_'+n+'.json');
   if(fs.existsSync(kf))H=attach(H,JSON.parse(fs.readFileSync(kf,'utf8')),JSON.parse(rd('refs_'+n+'.json')),JSON.parse(rd('meta_'+n+'.json')));
   fs.mkdirSync(path.dirname(path.join(R,out)),{recursive:true});fs.writeFileSync(path.join(R,out),H);console.log(out,(Buffer.byteLength(H)/1024).toFixed(0)+' KB');}

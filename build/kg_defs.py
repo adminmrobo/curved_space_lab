@@ -23,6 +23,8 @@ nodes=[
  N("lab:simulation/rescue-route","Simulation","항로 비교 (해도 직선 vs 대원)","Route comparison","#s1",1,"서울 본부에서 세 섬·뉴욕·정반대편까지 두 길을 비교하는 패널."),
  N("lab:simulation/relay-descent","Simulation","중계 비행선 경사하강","Relay airship descent","#s6",3,"보폭을 바꿔 지구 위 평균을 찾는 패널. 보폭 1은 18걸음, 2.1은 수렴하지 않는다."),
  N("lab:simulation/practice-command-room","Simulation","실전 연습장 — 구조 지휘실","Practice: rescue command room","#practice",3,"항로·수색 원·중계 지점 세 장면, 미션 9개."),
+ N("lab:simulation/haru-3d-lab","Simulation","하루의 3차원 실험실 (단계마다 좌표 실습)","Haru's 3D coordinate lab","#s1",1,"단계마다 하루가 (x, y, z) 좌표로 시범을 보이고 시아·모아가 숫자를 넣어 따라 하는 실습 7개, 따라 하기 문제 14개."),
+ N("lab:method/hyperboloid-model","Method","로런츠(쌍곡면) 모형","Hyperboloid (Lorentz) model","#s7",3,"쌍곡 공간을 3차원 좌표의 쌍곡면 z² − x² − y² = 1 위에 놓는 방법. 거리는 cosh d = z₁z₂ − x₁x₂ − y₁y₂."),
  N("lab:limitation/flat-map-shortest","Limitation","해도 직선은 최단이 아니다","A straight chart line is not the shortest","#s1",1,"메르카토르 해도는 고위도를 늘려 그려 직선이 대원보다 길어진다."),
  N("lab:limitation/coordinate-mean","Limitation","좌표 평균의 함정","Pitfall of coordinate averaging","#duel",2,"위도·경도 평균은 날짜변경선 근처에서 지구 반대편으로 튈 수 있고, 3차원 평균은 땅속에 생긴다."),
  N("lab:limitation/sphere-approximation","Limitation","지구를 공으로 본 근사","Spherical Earth approximation","#s1",1,"실제 지구는 타원체라 거리에 최대 0.5% 안팎의 차이가 생긴다."),
@@ -53,6 +55,10 @@ edges=[
  E("lab:concept/poincare-disk","lab:broader","lab:topic/non-euclidean-geometry","#s7"),
  E("lab:method/poincare-embedding","lab:relatedTo","lab:concept/poincare-disk","#s7"),
  E("lab:method/poincare-embedding","lab:broader","lab:topic/word-embedding","#s7"),
+ E("lab:method/log-exp-map","lab:demonstratedBy","lab:simulation/haru-3d-lab","#s5"),
+ E("lab:concept/great-circle","lab:demonstratedBy","lab:simulation/haru-3d-lab","#s1"),
+ E("lab:method/hyperboloid-model","lab:relatedTo","lab:concept/poincare-disk","#s7"),
+ E("lab:method/hyperboloid-model","lab:broader","lab:topic/non-euclidean-geometry","#s7"),
  E("lab:question/coordinate-mean-enough","lab:addressedBy","lab:limitation/coordinate-mean","#duel"),
  E("lab:concept/frechet-mean","lab:contrastsWith","lab:limitation/coordinate-mean","#duel"),
  E("lab:simulation/practice-command-room","lab:raises","lab:question/coordinate-mean-enough","#practice"),
@@ -81,10 +87,10 @@ refs=[
 ]
 meta={"title":"굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리","series":"굽은 공간 연구실","number":"1",
  "creator":[{"name":"안상선","role":"author","affiliation":"(주)M-Robo"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],
- "date":"2026-12-03","version":"1.0","language":["ko"],"license":"","url":"https://adminmrobo.github.io/curved_space_lab/",
+ "date":"2026-12-03","version":"1.1","language":["ko"],"license":"","url":"https://adminmrobo.github.io/curved_space_lab/",
  "about":["lab:concept/great-circle","lab:concept/gaussian-curvature","lab:method/riemannian-gradient-descent","lab:method/poincare-embedding"],
  "basedOn":[r["id"] for r in refs],"educationalLevel":"입문","learningResourceType":"interactive explainer","registry":"KG_00_registry 0.2",
- "suggestedCitation":"안상선 (2026). 굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리. 굽은 공간 연구실 v1.0."}
+ "suggestedCitation":"안상선 (2026). 굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리. 굽은 공간 연구실 v1.1."}
 for n,o in (("kg_0.json",kg),("refs_0.json",refs),("meta_0.json",meta)):
     json.dump(o,open(os.path.join(B,n),"w"),ensure_ascii=False,indent=1)
 print(len(nodes),"nodes",len(edges),"edges",len(refs),"refs")

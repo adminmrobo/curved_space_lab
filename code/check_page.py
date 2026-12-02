@@ -28,8 +28,12 @@ async def main():
                     kg=await pg.evaluate("!!document.querySelector('#kg-mount')&&document.querySelector('#kg-mount').children.length>0")
                     q=await pg.evaluate("document.querySelectorAll('.quiz .q').length")
                     r=await pg.evaluate("[window.__lab.eta(1).steps,window.__lab.eta(2.1).done?1:0]")
-                    ok=sw<=W and not errs and emp==0 and kg and q>=9 and r==[18,0] and fix and pix==0
-                    print(('OK  ' if ok else 'FAIL'),page,W,'px · 가로',sw,'· 오류',errs[:3],'· 빈 그림',emp,'· 색인',kg,'· 퀴즈',q,'· 경사하강',r,'· px-fix',fix)
+                    # 하루의 3차원 실험실: 단계마다 시아·모아 문제에 정답을 넣고 확인 → 모두 "실험 완료"
+                    hl=await pg.evaluate("""()=>{let done=0,tasks=0;Object.keys(HL.LABS).forEach(k=>{const el=document.querySelector('[data-hlab='+k+']'),cfg=HL.LABS[k];
+                      cfg.steps.forEach((sp,i)=>{el.querySelectorAll('.hl-dots button')[i].click();if(!sp.task)return;tasks++;const inp=el.querySelector('.hl-task input');inp.value=String(sp.task.ans);el.querySelector('[data-k=chk]').click();});
+                      if(/실험 완료/.test(el.querySelector('.hl-prog').textContent))done++;});return [done,Object.keys(HL.LABS).length,tasks];}""")
+                    ok=sw<=W and not errs and emp==0 and kg and q>=9 and r==[18,0] and fix and pix==0 and hl[0]==hl[1]==7 and hl[2]==14
+                    print(('OK  ' if ok else 'FAIL'),page,W,'px · 가로',sw,'· 오류',errs[:3],'· 빈 그림',emp,'· 색인',kg,'· 퀴즈',q,'· 경사하강',r,'· 3차원 실험실 완료',hl,'· px-fix',fix)
                 else:
                     pre=await pg.evaluate("window.__prac.pre()")
                     r=await pg.evaluate("""()=>{const o=[];const R=window.__prac;

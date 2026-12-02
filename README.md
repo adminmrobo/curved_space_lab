@@ -17,6 +17,8 @@
 | ⑥ 중계 지점 | 지구 위 평균은? | 남위 64.92° 서경 61.74°, 비용 139.0 (위도·경도 평균 183.9), 보폭 1 → 18걸음 | 리만 경사하강, 행렬 다양체 |
 | ⑦ 연락망 | 나무 모양 데이터를 어디에? | 3명씩 6단계 = 729명, 푸앵카레 원판 | 푸앵카레 임베딩, 리만 GNN |
 
+**하루의 3차원 실험실 (v1.1)** — 단계마다 지구 중심을 원점, 반지름을 1로 둔 (x, y, z) 좌표 실습이 있습니다. 조수 하루가 무전으로 시범을 보이면 인턴 시아·모아가 숫자를 넣어 따라 합니다(실험 7개, 따라 하기 14문제). ①은 위도·경도를 좌표로 바꾸고, ②는 내적, ③은 꼭짓점 방향, ④는 원 둘레, ⑤는 로그·지수 사상, ⑥은 경사하강 한 걸음, ⑦은 로런츠 쌍곡면을 다룹니다.
+
 ## 바탕 자료
 사용자 제공 인포그래픽 20장 「The Geometry of Curved Spaces — An Unbroken Thread: From Ancient Cartography to Artificial Intelligence」(제작자 미확인). 순서와 주제만 참고하고, 그림·예시·수치는 새로 만들었습니다. 원자료와 다르게 쓴 7곳은 본문 바닥글에 적었습니다.
 
@@ -25,9 +27,9 @@
 |---|---|
 | `index.html` | 본문 (빌드 결과, 단일 파일) |
 | `practice/index.html` | 실전 연습장 (장면 3개, 미션 9개) |
-| `build/` | 조립 원본: `p0.src.html`·`p1.src.html`, `page.js`·`practice.js`, `curvemath.js`(계산), `curvedraw.js`(그리기), `common.*`, `sprites96.js`(캐릭터 팩), 지식 색인 `kg_defs.py` |
-| `code/check_numbers.js` | 본문 수치 63개 검산 |
-| `code/check_page.py` | 390·1280px 화면, 콘솔 오류, 미션 판정, 금지 표현 검사 |
+| `build/` | 조립 원본: `p0.src.html`·`p1.src.html`, `page.js`·`practice.js`, `curvemath.js`(계산), `curvedraw.js`(그리기), `lab3d.js`(하루의 3차원 실험실), `common.*`, `sprites96.js`(캐릭터 팩), 지식 색인 `kg_defs.py` |
+| `code/check_numbers.js` | 본문·실험실 수치 95개 검산 |
+| `code/check_page.py` | 390·1280px 화면, 콘솔 오류, 미션 판정, 3차원 실험실 14문제, 금지 표현 검사 |
 | `plan/` | 기획안, 구성 전·후 페르소나 감사, 검증 기록 |
 | `COVER_PROMPTS_curved_space_lab.md` | 16비트 픽셀아트 표지·컷 지시문 |
 | `LECTURE_GUIDE.md` | 강의자용 2차시 안내 |

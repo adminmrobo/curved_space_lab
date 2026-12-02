@@ -417,6 +417,52 @@
    }
   },
   {
+   "id": "lab:simulation/haru-3d-lab",
+   "type": "Simulation",
+   "label": {
+    "ko": "하루의 3차원 실험실 (단계마다 좌표 실습)",
+    "en": "Haru's 3D coordinate lab"
+   },
+   "page": "index",
+   "anchor": "#s1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "단계마다 하루가 (x, y, z) 좌표로 시범을 보이고 시아·모아가 숫자를 넣어 따라 하는 실습 7개, 따라 하기 문제 14개."
+   }
+  },
+  {
+   "id": "lab:method/hyperboloid-model",
+   "type": "Method",
+   "label": {
+    "ko": "로런츠(쌍곡면) 모형",
+    "en": "Hyperboloid (Lorentz) model"
+   },
+   "page": "index",
+   "anchor": "#s7",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "쌍곡 공간을 3차원 좌표의 쌍곡면 z² − x² − y² = 1 위에 놓는 방법. 거리는 cosh d = z₁z₂ − x₁x₂ − y₁y₂."
+   }
+  },
+  {
    "id": "lab:limitation/flat-map-shortest",
    "type": "Limitation",
    "label": {
@@ -668,6 +714,34 @@
    "s": "lab:method/poincare-embedding",
    "p": "lab:broader",
    "o": "lab:topic/word-embedding",
+   "anchor": "#s7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/log-exp-map",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#s5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#s1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/hyperboloid-model",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/poincare-disk",
+   "anchor": "#s7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/hyperboloid-model",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
    "anchor": "#s7",
    "confidence": "high"
   },
