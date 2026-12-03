@@ -87,10 +87,10 @@ refs=[
 ]
 meta={"title":"굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리","series":"굽은 공간 연구실","number":"1",
  "creator":[{"name":"안상선","role":"author","affiliation":"(주)M-Robo"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],
- "date":"2026-12-03","version":"1.1","language":["ko"],"license":"","url":"https://adminmrobo.github.io/curved_space_lab/",
+ "date":"2026-12-03","version":"1.2","language":["ko"],"license":"","url":"https://adminmrobo.github.io/curved_space_lab/",
  "about":["lab:concept/great-circle","lab:concept/gaussian-curvature","lab:method/riemannian-gradient-descent","lab:method/poincare-embedding"],
  "basedOn":[r["id"] for r in refs],"educationalLevel":"입문","learningResourceType":"interactive explainer","registry":"KG_00_registry 0.2",
- "suggestedCitation":"안상선 (2026). 굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리. 굽은 공간 연구실 v1.1."}
+ "suggestedCitation":"안상선 (2026). 굽은 지구 구조 작전 — 무인도 세 곳의 조난 신호와 최단 거리. 굽은 공간 연구실 v1.2."}
 for n,o in (("kg_0.json",kg),("refs_0.json",refs),("meta_0.json",meta)):
     json.dump(o,open(os.path.join(B,n),"w"),ensure_ascii=False,indent=1)
 print(len(nodes),"nodes",len(edges),"edges",len(refs),"refs")

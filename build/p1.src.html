@@ -49,6 +49,7 @@
 .wrapup{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--terrain);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:15px}
 .wrapup b:first-child{color:var(--terrain)}
 .scene[hidden]{display:none}
+.ill{margin:12px 0}.ill img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}.ill.mid{max-width:760px;margin-left:auto;margin-right:auto}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 </head>
@@ -59,6 +60,7 @@
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
+  <figure class="ill"><img src="../img/cover_02.webp" width="1600" height="900" alt="흰 바탕에 x·y·z축이 지구 중심에서 뻗은 지구본. 세 섬의 신호가 위성으로 올라가 본부로 내려오고, 섬 위에서 하루·시아·모아가 손을 흔든다" loading="lazy" decoding="async"></figure>
   <div class="eyebrow">굽은 공간 연구실 · 굽은 지구 구조 작전 · 마지막 장</div>
   <h1>실전 연습장 — 구조 지휘실</h1>
   <p class="lead">이번에는 여러분이 구조 지휘관입니다. 세 장면에서 <b style="color:var(--gfp)">초록 상자(환경 조건)</b>를 바꾸고 <b style="color:var(--info)">파란 상자(내 결정)</b>를 정하면, 성적표와 그래프와 구조대의 말이 바로 바뀝니다. 장면마다 미션이 세 개 있고, 직접 조작해야 통과 표시가 켜집니다.</p>
@@ -66,11 +68,13 @@
 </div></header>
 
 <main><section class="sec" id="cmd"><div class="wrap">
+  <figure class="ill mid"><img src="../img/pr00_command.webp" width="1200" height="800" alt="지휘실 화면 세 개(항로·수색 원·비행선) 앞에 빈 지휘관 의자가 있고, X1~X3가 화면 옆에서 손짓, 박사가 엄지를 든다" loading="lazy" decoding="async"></figure>
   <div class="tabs" id="tabs" role="tablist" aria-label="장면 고르기"></div>
 
   <!-- 장면 1: 항로 -->
   <div class="scene" id="sc-route">
     <h2 id="route">장면 1 · 항로 — 해도 직선이냐, 대원이냐 <span class="sub">X1 담당</span></h2>
+    <figure class="ill mid"><img src="../img/pr01_route.webp" width="1200" height="800" alt="구조선 키를 잡은 X1이 휘어진 빛 항로를 따라가고, 갑판의 주판봇은 종이 해도에 자를 댄다" loading="lazy" decoding="async"></figure>
     <div class="situ"><b>상황</b> 구조선 한 척이 출발지에서 목적지로 갑니다. 속력은 20노트(시속 37 km). 항로를 해도 직선(방위 일정)으로 잡을지, 대원(최단)으로 잡을지 정하세요. 출발지와 목적지를 바꿔 두 길의 차이가 어디서 커지는지 찾아봅니다.</div>
     <div class="ctl2">
       <div class="env"><b>환경 조건 — 출발지·목적지</b>
@@ -93,6 +97,7 @@
   <!-- 장면 2: 수색 원 -->
   <div class="scene" id="sc-search" hidden>
     <h2 id="search">장면 2 · 수색 원 — 굽은 땅의 순찰 계획 <span class="sub">X3 담당</span></h2>
+    <figure class="ill mid"><img src="../img/pr02_search.webp" width="1200" height="800" alt="헬기가 굽은 바다 위로 큰 원을 그리며 순찰하고, X3가 연료계를 들고 손을 흔든다. 초파리 연구원은 세 모형을 비교한다" loading="lazy" decoding="async"></figure>
     <div class="situ"><b>상황</b> 헬기가 본부를 중심으로 반지름 r의 원을 그리며 순찰합니다(시속 250 km). 땅이 공처럼 굽었는지, 평평한지, 말안장처럼 굽었는지에 따라 같은 반지름이라도 순찰 거리와 넓이가 달라집니다. 연료를 몇 시간어치 실을지 정해 보세요.</div>
     <div class="ctl2">
       <div class="env"><b>환경 조건 — 땅의 굽음</b>
@@ -113,6 +118,7 @@
   <!-- 장면 3: 중계 지점 -->
   <div class="scene" id="sc-relay" hidden>
     <h2 id="relay">장면 3 · 중계 지점 — 지구 위 평균을 직접 찾기 <span class="sub">X3 · 주판봇</span></h2>
+    <figure class="ill mid"><img src="../img/pr03_relay.webp" width="1200" height="800" alt="중계 비행선 곤돌라의 X2가 보폭 다이얼을 돌리고, 멀리 대륙의 빨간 깃발(잘못된 평균)로 주판봇이 달려간다" loading="lazy" decoding="async"></figure>
     <div class="situ"><b>상황</b> 섬 세 곳의 구조 무전을 이어 줄 중계 비행선 한 대를 띄웁니다. 섬 배치를 바꾸고, 지구 위 경사하강의 보폭과 출발점을 정해 비행선 자리를 찾으세요. 위도·경도 평균과 얼마나 다른지도 비교합니다.</div>
     <div class="ctl2">
       <div class="env"><b>환경 조건 — 섬 배치</b>

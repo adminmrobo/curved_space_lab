@@ -9,27 +9,63 @@
     {
       "page": "index.html",
       "id": "cover_01",
-      "status": "placeholder",
-      "method": "대체 표지 — build/page.js가 SVG 격자(160×90)로 그린 픽셀 지구본 + 캐릭터 팩 그림 9장",
-      "files": ["img/og_cover.png"],
-      "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"],
+      "status": "done",
+      "method": "GPT 이미지 API(gpt_images.py, jobs.jsonl) 2026-12-03 생성 → 1600×900 WebP",
+      "files": [
+        "img/cover_01.webp",
+        "img/og_cover.png",
+        "img/card_thumb.webp"
+      ],
+      "characters": [
+        "doc",
+        "asst",
+        "fly",
+        "jupanbot",
+        "sia",
+        "moa",
+        "x1",
+        "x2",
+        "x3"
+      ],
       "robot": "jupanbot-v2",
-      "prompt_for_regeneration": "COVER_PROMPTS_curved_space_lab.md#1-표지-cover_01-169"
+      "prompt_for_regeneration": "GPT_IMAGE_PROMPTS/jobs.jsonl#cover_01"
     },
     {
       "page": "practice/index.html",
       "id": "cover_practice",
-      "status": "none",
-      "method": "도구 페이지(실전 연습장) — 표지 없음, og는 본문 표지 재사용",
-      "files": [],
+      "status": "done",
+      "method": "머리 그림 cover_02 + pr00_command",
+      "files": [
+        "img/cover_02.webp",
+        "img/pr00_command.webp"
+      ],
       "source_of": "cover_01"
     }
   ],
   "ontology": {
     "pages": [
-      { "path": "index.html", "kg": true, "export": true }
+      {
+        "path": "index.html",
+        "kg": true,
+        "export": true
+      }
     ]
   },
-  "languages": ["ko"],
-  "i18n": { "langs": ["ko"], "pages": ["index.html", "practice/index.html"] }
+  "languages": [
+    "ko"
+  ],
+  "i18n": {
+    "langs": [
+      "ko"
+    ],
+    "pages": [
+      "index.html",
+      "practice/index.html"
+    ]
+  },
+  "illustrations": {
+    "count": 31,
+    "source": "GPT_IMAGE_PROMPTS/jobs.jsonl",
+    "spec": "16:9 → 1600×900 ≤220KB, 3:2 → 1200×800 ≤170KB WebP"
+  }
 }
