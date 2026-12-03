@@ -1,0 +1,318 @@
+{
+ "site": "https://adminmrobo.github.io/curved_space_lab/",
+ "repo": "adminmrobo/curved_space_lab",
+ "style": "16-bit RPG pixel art, high-res dense pixels",
+ "count": 31,
+ "images": [
+  {
+   "request": "R01",
+   "order": 1,
+   "key": "cover_01",
+   "title": "표지 — 구조 지휘실의 큰 지구본 화면",
+   "ratio": "16:9",
+   "raw": "img/raw/cover_01.png",
+   "web": "img/cover_01.webp",
+   "place": "index.html 맨 위 표지(대체 표지 SVG 자리)"
+  },
+  {
+   "request": "R01",
+   "order": 2,
+   "key": "cover_02",
+   "title": "대체 표지 — 3D 좌표 속 지구와 신호",
+   "ratio": "16:9",
+   "raw": "img/raw/cover_02.png",
+   "web": "img/cover_02.webp",
+   "place": "실전 연습장 머리 그림 · 공유 카드 후보"
+  },
+  {
+   "request": "R02",
+   "order": 1,
+   "key": "g01_earth_xyz",
+   "title": "지구 모양을 3D 좌표로",
+   "ratio": "16:9",
+   "raw": "img/raw/g01_earth_xyz.png",
+   "web": "img/g01_earth_xyz.webp",
+   "place": "단계 ① 하루의 3차원 실험실 위"
+  },
+  {
+   "request": "R02",
+   "order": 2,
+   "key": "g02_signal",
+   "title": "조난 신호가 위성을 거쳐 본부로",
+   "ratio": "16:9",
+   "raw": "img/raw/g02_signal.png",
+   "web": "img/g02_signal.webp",
+   "place": "단계 ② 인공지능에서는 상자 옆"
+  },
+  {
+   "request": "R02",
+   "order": 3,
+   "key": "g03_trilateration",
+   "title": "거리 세 개로 위치 찾기",
+   "ratio": "16:9",
+   "raw": "img/raw/g03_trilateration.png",
+   "web": "img/g03_trilateration.webp",
+   "place": "단계 ② 하루의 3차원 실험실 뒤"
+  },
+  {
+   "request": "R03",
+   "order": 1,
+   "key": "g04_gc_plane",
+   "title": "대원 = 지구 중심을 지나는 평면",
+   "ratio": "16:9",
+   "raw": "img/raw/g04_gc_plane.png",
+   "web": "img/g04_gc_plane.webp",
+   "place": "단계 ① 실험 패널 위"
+  },
+  {
+   "request": "R03",
+   "order": 2,
+   "key": "g05_mean",
+   "title": "지구 위 평균과 땅속 평균",
+   "ratio": "16:9",
+   "raw": "img/raw/g05_mean.png",
+   "web": "img/g05_mean.webp",
+   "place": "단계 ⑥ 실험 패널 위"
+  },
+  {
+   "request": "R03",
+   "order": 3,
+   "key": "g06_hyperboloid",
+   "title": "쌍곡면 연락망과 푸앵카레 원판",
+   "ratio": "16:9",
+   "raw": "img/raw/g06_hyperboloid.png",
+   "web": "img/g06_hyperboloid.webp",
+   "place": "단계 ⑦ 하루의 3차원 실험실 위"
+  },
+  {
+   "request": "R04",
+   "order": 1,
+   "key": "p01_signal",
+   "title": "새벽 3시, 신호 세 개",
+   "ratio": "3:2",
+   "raw": "img/raw/p01_signal.png",
+   "web": "img/p01_signal.webp",
+   "place": "프롤로그 대사 위"
+  },
+  {
+   "request": "R04",
+   "order": 2,
+   "key": "p02_islands",
+   "title": "세 섬의 세 사람",
+   "ratio": "3:2",
+   "raw": "img/raw/p02_islands.png",
+   "web": "img/p02_islands.webp",
+   "place": "프롤로그 신호 카드 위"
+  },
+  {
+   "request": "R04",
+   "order": 3,
+   "key": "p03_duel",
+   "title": "대결 — 좌표 평균은 어디에?",
+   "ratio": "3:2",
+   "raw": "img/raw/p03_duel.png",
+   "web": "img/p03_duel.webp",
+   "place": "대결 패널 위"
+  },
+  {
+   "request": "R04",
+   "order": 4,
+   "key": "p04_outro",
+   "title": "구조 완료",
+   "ratio": "3:2",
+   "raw": "img/raw/p04_outro.png",
+   "web": "img/p04_outro.webp",
+   "place": "아웃트로 대사 위"
+  },
+  {
+   "request": "R05",
+   "order": 1,
+   "key": "s1_orange",
+   "title": "귤 위의 고무줄",
+   "ratio": "3:2",
+   "raw": "img/raw/s1_orange.png",
+   "web": "img/s1_orange.webp",
+   "place": "단계 ① 왜 이 방법을 쓰나 옆"
+  },
+  {
+   "request": "R05",
+   "order": 2,
+   "key": "s2_stars",
+   "title": "남십자자리로 위도 재기",
+   "ratio": "3:2",
+   "raw": "img/raw/s2_stars.png",
+   "web": "img/s2_stars.webp",
+   "place": "단계 ② 일상으로 치면 옆"
+  },
+  {
+   "request": "R05",
+   "order": 3,
+   "key": "s3_tape",
+   "title": "지구본 위 테이프 삼각형",
+   "ratio": "3:2",
+   "raw": "img/raw/s3_tape.png",
+   "web": "img/s3_tape.webp",
+   "place": "단계 ③ 일상으로 치면 옆"
+  },
+  {
+   "request": "R05",
+   "order": 4,
+   "key": "s4_curvature",
+   "title": "공·평면·말안장 위의 원",
+   "ratio": "3:2",
+   "raw": "img/raw/s4_curvature.png",
+   "web": "img/s4_curvature.webp",
+   "place": "단계 ④ 일상으로 치면 옆"
+  },
+  {
+   "request": "R06",
+   "order": 1,
+   "key": "s5_tangent",
+   "title": "본부에 댄 평평한 판",
+   "ratio": "3:2",
+   "raw": "img/raw/s5_tangent.png",
+   "web": "img/s5_tangent.webp",
+   "place": "단계 ⑤ 일상으로 치면 옆"
+  },
+  {
+   "request": "R06",
+   "order": 2,
+   "key": "s6_airship",
+   "title": "고무줄 세 개가 당기는 비행선",
+   "ratio": "3:2",
+   "raw": "img/raw/s6_airship.png",
+   "web": "img/s6_airship.webp",
+   "place": "단계 ⑥ 왜 이 방법을 쓰나 옆"
+  },
+  {
+   "request": "R06",
+   "order": 3,
+   "key": "s7_tree",
+   "title": "가장자리로 갈수록 작아지는 연락망",
+   "ratio": "3:2",
+   "raw": "img/raw/s7_tree.png",
+   "web": "img/s7_tree.webp",
+   "place": "단계 ⑦ 일상으로 치면 옆"
+  },
+  {
+   "request": "R06",
+   "order": 4,
+   "key": "s8_summary",
+   "title": "지구본의 수학이 AI로",
+   "ratio": "3:2",
+   "raw": "img/raw/s8_summary.png",
+   "web": "img/s8_summary.webp",
+   "place": "정리 표 위"
+  },
+  {
+   "request": "R07",
+   "order": 1,
+   "key": "hl1_coords",
+   "title": "실험 ① 위도·경도를 좌표로",
+   "ratio": "3:2",
+   "raw": "img/raw/hl1_coords.png",
+   "web": "img/hl1_coords.webp",
+   "place": "실험 ① 머리"
+  },
+  {
+   "request": "R07",
+   "order": 2,
+   "key": "hl2_dot",
+   "title": "실험 ② 화살표 두 개의 내적",
+   "ratio": "3:2",
+   "raw": "img/raw/hl2_dot.png",
+   "web": "img/hl2_dot.webp",
+   "place": "실험 ② 머리"
+  },
+  {
+   "request": "R07",
+   "order": 3,
+   "key": "hl3_angle",
+   "title": "실험 ③ 꼭짓점의 각",
+   "ratio": "3:2",
+   "raw": "img/raw/hl3_angle.png",
+   "web": "img/hl3_angle.webp",
+   "place": "실험 ③ 머리"
+  },
+  {
+   "request": "R07",
+   "order": 4,
+   "key": "hl4_circle",
+   "title": "실험 ④ 북극 둘레의 원",
+   "ratio": "3:2",
+   "raw": "img/raw/hl4_circle.png",
+   "web": "img/hl4_circle.webp",
+   "place": "실험 ④ 머리"
+  },
+  {
+   "request": "R08",
+   "order": 1,
+   "key": "hl5_logexp",
+   "title": "실험 ⑤ 판 위 화살표와 걷기",
+   "ratio": "3:2",
+   "raw": "img/raw/hl5_logexp.png",
+   "web": "img/hl5_logexp.webp",
+   "place": "실험 ⑤ 머리"
+  },
+  {
+   "request": "R08",
+   "order": 2,
+   "key": "hl6_step",
+   "title": "실험 ⑥ 평균 화살표로 한 걸음",
+   "ratio": "3:2",
+   "raw": "img/raw/hl6_step.png",
+   "web": "img/hl6_step.webp",
+   "place": "실험 ⑥ 머리"
+  },
+  {
+   "request": "R08",
+   "order": 3,
+   "key": "hl7_bowl",
+   "title": "실험 ⑦ 그릇 모양 쌍곡면",
+   "ratio": "3:2",
+   "raw": "img/raw/hl7_bowl.png",
+   "web": "img/hl7_bowl.webp",
+   "place": "실험 ⑦ 머리"
+  },
+  {
+   "request": "R08",
+   "order": 4,
+   "key": "pr00_command",
+   "title": "실전 연습장 — 구조 지휘실",
+   "ratio": "3:2",
+   "raw": "img/raw/pr00_command.png",
+   "web": "img/pr00_command.webp",
+   "place": "practice/index.html 머리"
+  },
+  {
+   "request": "R09",
+   "order": 1,
+   "key": "pr01_route",
+   "title": "장면 1 · 항로",
+   "ratio": "3:2",
+   "raw": "img/raw/pr01_route.png",
+   "web": "img/pr01_route.webp",
+   "place": "실전 연습장 장면 1 머리"
+  },
+  {
+   "request": "R09",
+   "order": 2,
+   "key": "pr02_search",
+   "title": "장면 2 · 수색 원",
+   "ratio": "3:2",
+   "raw": "img/raw/pr02_search.png",
+   "web": "img/pr02_search.webp",
+   "place": "실전 연습장 장면 2 머리"
+  },
+  {
+   "request": "R09",
+   "order": 3,
+   "key": "pr03_relay",
+   "title": "장면 3 · 중계 지점",
+   "ratio": "3:2",
+   "raw": "img/raw/pr03_relay.png",
+   "web": "img/pr03_relay.webp",
+   "place": "실전 연습장 장면 3 머리"
+  }
+ ]
+}
