@@ -1,0 +1,509 @@
+{
+ "version": "1.3",
+ "page": "practice",
+ "nodes": [
+  {
+   "id": "lab:simulation/practice-command-room",
+   "type": "Simulation",
+   "label": {
+    "ko": "실전 연습장 — 구조 지휘실",
+    "en": "Practice: rescue command room"
+   },
+   "page": "practice",
+   "anchor": "#top",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "항로·수색 원·중계 지점 세 장면에서 미션 9개를 풀며 본문 일곱 단계를 손으로 확인하는 연습장."
+   }
+  },
+  {
+   "id": "lab:simulation/practice-route",
+   "type": "Simulation",
+   "label": {
+    "ko": "장면 1 · 항로 — 해도 직선이냐, 대원이냐",
+    "en": "Scene 1: rhumb line vs great circle"
+   },
+   "page": "practice",
+   "anchor": "#route",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "출발지·목적지 위도·경도를 움직여 해도 직선과 대원의 길이 차이를 비교한다. 미션: 20% 넘게 긴 길, 0.1% 미만 차이, 최단 길이 여럿인 두 지점."
+   }
+  },
+  {
+   "id": "lab:simulation/practice-search",
+   "type": "Simulation",
+   "label": {
+    "ko": "장면 2 · 수색 원 — 굽은 땅의 순찰 계획",
+    "en": "Scene 2: search circles on curved ground"
+   },
+   "page": "practice",
+   "anchor": "#search",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "공·평면·말안장에서 같은 반지름 원의 둘레와 넓이를 비교해 순찰 연료를 계획한다."
+   }
+  },
+  {
+   "id": "lab:simulation/practice-relay",
+   "type": "Simulation",
+   "label": {
+    "ko": "장면 3 · 중계 지점 — 지구 위 평균을 직접 찾기",
+    "en": "Scene 3: finding the mean on the Earth"
+   },
+   "page": "practice",
+   "anchor": "#relay",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "보폭과 출발점을 정해 경사하강으로 중계 비행선 자리를 찾고, 위도·경도 평균과 비용을 비교한다."
+   }
+  },
+  {
+   "id": "lab:concept/great-circle",
+   "type": "Concept",
+   "label": {
+    "ko": "대원 (공 위의 최단 길)",
+    "en": "Great circle"
+   },
+   "page": "practice",
+   "anchor": "#route",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지구 중심을 지나는 평면으로 자른 가장 큰 원. 그 호가 공 위의 최단 길이다."
+   }
+  },
+  {
+   "id": "lab:concept/rhumb-line",
+   "type": "Concept",
+   "label": {
+    "ko": "항정선 (해도 위 직선)",
+    "en": "Rhumb line"
+   },
+   "page": "practice",
+   "anchor": "#route",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "방위가 일정한 해도 위 직선. 남북 방향과 적도에서는 대원과 같아지고, 고위도일수록 길어진다."
+   }
+  },
+  {
+   "id": "lab:concept/antipodal-points",
+   "type": "Concept",
+   "label": {
+    "ko": "정반대편 두 점 (대척점)",
+    "en": "Antipodal points"
+   },
+   "page": "practice",
+   "anchor": "#route",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지구 중심을 사이에 둔 두 점. 이을 수 있는 대원이 무수히 많아 최단 길이 하나로 정해지지 않는다."
+   }
+  },
+  {
+   "id": "lab:concept/gaussian-curvature",
+   "type": "Concept",
+   "label": {
+    "ko": "가우스 곡률",
+    "en": "Gaussian curvature"
+   },
+   "page": "practice",
+   "anchor": "#search",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "공은 양(+), 평면은 0, 말안장은 음(−). 같은 반지름 원의 둘레가 2πr보다 짧은지 긴지로 드러난다."
+   }
+  },
+  {
+   "id": "lab:concept/geodesic-circle",
+   "type": "Concept",
+   "label": {
+    "ko": "굽은 면 위의 원 (측지 원)",
+    "en": "Geodesic circle"
+   },
+   "page": "practice",
+   "anchor": "#search",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한 점에서 같은 최단 거리에 있는 점들. 공에서는 둘레·넓이가 평면보다 작고, 말안장에서는 크다."
+   }
+  },
+  {
+   "id": "lab:concept/frechet-mean",
+   "type": "Concept",
+   "label": {
+    "ko": "지구 위 평균 (프레셰 평균)",
+    "en": "Fréchet (Karcher) mean"
+   },
+   "page": "practice",
+   "anchor": "#relay",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "거리 제곱 합이 가장 작은 곡면 위의 점."
+   }
+  },
+  {
+   "id": "lab:method/riemannian-gradient-descent",
+   "type": "Method",
+   "label": {
+    "ko": "리만 경사하강",
+    "en": "Riemannian gradient descent"
+   },
+   "page": "practice",
+   "anchor": "#relay",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "로그 사상 화살표의 평균 방향으로 지수 사상을 따라 걷는 최적화. 보폭이 너무 크면 멈추지 못한다."
+   }
+  },
+  {
+   "id": "lab:concept/step-size",
+   "type": "Concept",
+   "label": {
+    "ko": "보폭 (학습률)",
+    "en": "Step size (learning rate)"
+   },
+   "page": "practice",
+   "anchor": "#relay",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "한 걸음에 얼마나 움직일지 정하는 값. 작으면 느리고, 2를 넘기면 비행선이 자리를 찾지 못하고 흔들린다."
+   }
+  },
+  {
+   "id": "lab:limitation/coordinate-mean",
+   "type": "Limitation",
+   "label": {
+    "ko": "좌표 평균의 함정",
+    "en": "Pitfall of coordinate averaging"
+   },
+   "page": "practice",
+   "anchor": "#relay",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "위도·경도 평균은 날짜변경선 근처에서 지구 반대편으로 튈 수 있다."
+   }
+  },
+  {
+   "id": "lab:limitation/flat-map-shortest",
+   "type": "Limitation",
+   "label": {
+    "ko": "해도 직선은 최단이 아니다",
+    "en": "A straight chart line is not the shortest"
+   },
+   "page": "practice",
+   "anchor": "#route",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "메르카토르 해도는 고위도를 늘려 그려 직선이 대원보다 길어진다."
+   }
+  },
+  {
+   "id": "lab:limitation/flat-formula-fuel",
+   "type": "Limitation",
+   "label": {
+    "ko": "평면 공식으로 잡은 연료",
+    "en": "Fuel planned with the flat formula"
+   },
+   "page": "practice",
+   "anchor": "#search",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "굽은 땅에서 2πr로 둘레를 잡으면 공에서는 남고 말안장에서는 모자란다."
+   }
+  },
+  {
+   "id": "lab:question/coordinate-mean-enough",
+   "type": "Question",
+   "label": {
+    "ko": "중계 지점은 위도·경도 평균이면 충분할까?",
+    "en": "Is a lat-lon average good enough?"
+   },
+   "page": "practice",
+   "anchor": "#relay",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geometry",
+   "domain": [
+    "math",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "장면 3의 미션 3에서 위도·경도 평균 비용이 지구 위 평균의 2배를 넘는 배치를 찾아 확인한다."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:simulation/practice-route",
+   "p": "lab:partOf",
+   "o": "lab:simulation/practice-command-room",
+   "anchor": "#route",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/practice-search",
+   "p": "lab:partOf",
+   "o": "lab:simulation/practice-command-room",
+   "anchor": "#search",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/practice-relay",
+   "p": "lab:partOf",
+   "o": "lab:simulation/practice-command-room",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/practice-route",
+   "anchor": "#route",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rhumb-line",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/great-circle",
+   "anchor": "#route",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rhumb-line",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/flat-map-shortest",
+   "anchor": "#route",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/antipodal-points",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/great-circle",
+   "anchor": "#route",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/antipodal-points",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#route",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/gaussian-curvature",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/practice-search",
+   "anchor": "#search",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/geodesic-circle",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/gaussian-curvature",
+   "anchor": "#search",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/geodesic-circle",
+   "p": "lab:broader",
+   "o": "lab:topic/curvature",
+   "anchor": "#search",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/flat-formula-fuel",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/geodesic-circle",
+   "anchor": "#search",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/frechet-mean",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/practice-relay",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/riemannian-gradient-descent",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/frechet-mean",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/riemannian-gradient-descent",
+   "p": "lab:broader",
+   "o": "lab:topic/gradient-descent",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/step-size",
+   "p": "lab:relatedTo",
+   "o": "lab:method/riemannian-gradient-descent",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/frechet-mean",
+   "p": "lab:contrastsWith",
+   "o": "lab:limitation/coordinate-mean",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/coordinate-mean-enough",
+   "p": "lab:addressedBy",
+   "o": "lab:limitation/coordinate-mean",
+   "anchor": "#relay",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/practice-relay",
+   "p": "lab:raises",
+   "o": "lab:question/coordinate-mean-enough",
+   "anchor": "#relay",
+   "confidence": "high"
+  }
+ ]
+}

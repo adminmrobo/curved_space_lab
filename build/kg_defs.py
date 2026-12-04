@@ -63,6 +63,7 @@ edges=[
  E("lab:concept/frechet-mean","lab:contrastsWith","lab:limitation/coordinate-mean","#duel"),
  E("lab:simulation/practice-command-room","lab:raises","lab:question/coordinate-mean-enough","#practice"),
 ]
+_seen=set();edges=[e for e in edges if not ((e["s"],e["p"],e["o"]) in _seen or _seen.add((e["s"],e["p"],e["o"])))]
 kg={"version":"1.3","page":PG,"nodes":nodes,"edges":edges}
 def R(i,t,title,auth,yr,role,sup,ver,cb,extra=None,note=None):
     d={"id":i,"type":t,"title":title,"author":auth}
@@ -94,3 +95,55 @@ meta={"title":"굽은 지구 구조 작전 — 무인도 세 곳의 조난 신�
 for n,o in (("kg_0.json",kg),("refs_0.json",refs),("meta_0.json",meta)):
     json.dump(o,open(os.path.join(B,n),"w"),ensure_ascii=False,indent=1)
 print(len(nodes),"nodes",len(edges),"edges",len(refs),"refs")
+
+# ── 실전 연습장(practice/index.html) 지식 색인 → kg_1.json / refs_1.json / meta_1.json ──
+PG='practice'
+pn=[
+ N("lab:simulation/practice-command-room","Simulation","실전 연습장 — 구조 지휘실","Practice: rescue command room","#top",2,"항로·수색 원·중계 지점 세 장면에서 미션 9개를 풀며 본문 일곱 단계를 손으로 확인하는 연습장."),
+ N("lab:simulation/practice-route","Simulation","장면 1 · 항로 — 해도 직선이냐, 대원이냐","Scene 1: rhumb line vs great circle","#route",1,"출발지·목적지 위도·경도를 움직여 해도 직선과 대원의 길이 차이를 비교한다. 미션: 20% 넘게 긴 길, 0.1% 미만 차이, 최단 길이 여럿인 두 지점."),
+ N("lab:simulation/practice-search","Simulation","장면 2 · 수색 원 — 굽은 땅의 순찰 계획","Scene 2: search circles on curved ground","#search",2,"공·평면·말안장에서 같은 반지름 원의 둘레와 넓이를 비교해 순찰 연료를 계획한다."),
+ N("lab:simulation/practice-relay","Simulation","장면 3 · 중계 지점 — 지구 위 평균을 직접 찾기","Scene 3: finding the mean on the Earth","#relay",3,"보폭과 출발점을 정해 경사하강으로 중계 비행선 자리를 찾고, 위도·경도 평균과 비용을 비교한다."),
+ N("lab:concept/great-circle","Concept","대원 (공 위의 최단 길)","Great circle","#route",1,"지구 중심을 지나는 평면으로 자른 가장 큰 원. 그 호가 공 위의 최단 길이다."),
+ N("lab:concept/rhumb-line","Concept","항정선 (해도 위 직선)","Rhumb line","#route",1,"방위가 일정한 해도 위 직선. 남북 방향과 적도에서는 대원과 같아지고, 고위도일수록 길어진다."),
+ N("lab:concept/antipodal-points","Concept","정반대편 두 점 (대척점)","Antipodal points","#route",2,"지구 중심을 사이에 둔 두 점. 이을 수 있는 대원이 무수히 많아 최단 길이 하나로 정해지지 않는다."),
+ N("lab:concept/gaussian-curvature","Concept","가우스 곡률","Gaussian curvature","#search",2,"공은 양(+), 평면은 0, 말안장은 음(−). 같은 반지름 원의 둘레가 2πr보다 짧은지 긴지로 드러난다."),
+ N("lab:concept/geodesic-circle","Concept","굽은 면 위의 원 (측지 원)","Geodesic circle","#search",2,"한 점에서 같은 최단 거리에 있는 점들. 공에서는 둘레·넓이가 평면보다 작고, 말안장에서는 크다."),
+ N("lab:concept/frechet-mean","Concept","지구 위 평균 (프레셰 평균)","Fréchet (Karcher) mean","#relay",3,"거리 제곱 합이 가장 작은 곡면 위의 점."),
+ N("lab:method/riemannian-gradient-descent","Method","리만 경사하강","Riemannian gradient descent","#relay",3,"로그 사상 화살표의 평균 방향으로 지수 사상을 따라 걷는 최적화. 보폭이 너무 크면 멈추지 못한다."),
+ N("lab:concept/step-size","Concept","보폭 (학습률)","Step size (learning rate)","#relay",2,"한 걸음에 얼마나 움직일지 정하는 값. 작으면 느리고, 2를 넘기면 비행선이 자리를 찾지 못하고 흔들린다."),
+ N("lab:limitation/coordinate-mean","Limitation","좌표 평균의 함정","Pitfall of coordinate averaging","#relay",2,"위도·경도 평균은 날짜변경선 근처에서 지구 반대편으로 튈 수 있다."),
+ N("lab:limitation/flat-map-shortest","Limitation","해도 직선은 최단이 아니다","A straight chart line is not the shortest","#route",1,"메르카토르 해도는 고위도를 늘려 그려 직선이 대원보다 길어진다."),
+ N("lab:limitation/flat-formula-fuel","Limitation","평면 공식으로 잡은 연료","Fuel planned with the flat formula","#search",2,"굽은 땅에서 2πr로 둘레를 잡으면 공에서는 남고 말안장에서는 모자란다."),
+ N("lab:question/coordinate-mean-enough","Question","중계 지점은 위도·경도 평균이면 충분할까?","Is a lat-lon average good enough?","#relay",2,"장면 3의 미션 3에서 위도·경도 평균 비용이 지구 위 평균의 2배를 넘는 배치를 찾아 확인한다."),
+]
+pe=[
+ E("lab:simulation/practice-route","lab:partOf","lab:simulation/practice-command-room","#route"),
+ E("lab:simulation/practice-search","lab:partOf","lab:simulation/practice-command-room","#search"),
+ E("lab:simulation/practice-relay","lab:partOf","lab:simulation/practice-command-room","#relay"),
+ E("lab:concept/great-circle","lab:demonstratedBy","lab:simulation/practice-route","#route"),
+ E("lab:concept/rhumb-line","lab:contrastsWith","lab:concept/great-circle","#route"),
+ E("lab:concept/rhumb-line","lab:hasLimitation","lab:limitation/flat-map-shortest","#route"),
+ E("lab:concept/antipodal-points","lab:relatedTo","lab:concept/great-circle","#route"),
+ E("lab:concept/antipodal-points","lab:broader","lab:topic/geodesics","#route"),
+ E("lab:concept/gaussian-curvature","lab:demonstratedBy","lab:simulation/practice-search","#search"),
+ E("lab:concept/geodesic-circle","lab:relatedTo","lab:concept/gaussian-curvature","#search"),
+ E("lab:concept/geodesic-circle","lab:broader","lab:topic/curvature","#search"),
+ E("lab:limitation/flat-formula-fuel","lab:relatedTo","lab:concept/geodesic-circle","#search"),
+ E("lab:concept/frechet-mean","lab:demonstratedBy","lab:simulation/practice-relay","#relay"),
+ E("lab:method/riemannian-gradient-descent","lab:relatedTo","lab:concept/frechet-mean","#relay"),
+ E("lab:method/riemannian-gradient-descent","lab:broader","lab:topic/gradient-descent","#relay"),
+ E("lab:concept/step-size","lab:relatedTo","lab:method/riemannian-gradient-descent","#relay"),
+ E("lab:concept/frechet-mean","lab:contrastsWith","lab:limitation/coordinate-mean","#relay"),
+ E("lab:question/coordinate-mean-enough","lab:addressedBy","lab:limitation/coordinate-mean","#relay"),
+ E("lab:simulation/practice-relay","lab:raises","lab:question/coordinate-mean-enough","#relay"),
+]
+kg1={"version":"1.3","page":PG,"nodes":pn,"edges":pe}
+use={"curved_spaces_infographic","absil2008","gauss1827"}
+refs1=[r for r in refs if r["id"] in use]
+meta1=dict(meta);meta1.update({"title":"실전 연습장 — 구조 지휘실 (굽은 지구 구조 작전)","number":"1-practice",
+ "url":"https://adminmrobo.github.io/curved_space_lab/practice/","about":["lab:concept/great-circle","lab:concept/gaussian-curvature","lab:concept/frechet-mean"],
+ "basedOn":[r["id"] for r in refs1],"learningResourceType":"interactive practice",
+ "suggestedCitation":"안상선 (2026). 실전 연습장 — 구조 지휘실. 굽은 지구 구조 작전, 굽은 공간 연구실 v1.2."})
+for n,o in (("kg_1.json",kg1),("refs_1.json",refs1),("meta_1.json",meta1)):
+    json.dump(o,open(os.path.join(B,n),"w"),ensure_ascii=False,indent=1)
+print("practice:",len(pn),"nodes",len(pe),"edges",len(refs1),"refs")
